@@ -1,0 +1,54 @@
+--- /mnt/data/week11_build/week-11/evidence/explain-before-review.ts	2026-11-28 15:25:00.779569176 +0000
++++ /mnt/data/week11_build/week-11/app/src/explain.ts	2026-11-28 15:21:54.144013722 +0000
+@@ -32,7 +32,8 @@
+ ];
+ 
+ const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+-const TIME_MENTION_PATTERN = /(?<!\d)(?:[01]\d|2[0-3]):[0-5]\d(?!\d)/g;
++const END_TIME_PATTERN = /^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
++const TIME_MENTION_PATTERN = /(?<!\d)(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)(?!\d)/g;
+ 
+ function cleanRoomLabel(value: string): string {
+   return value.trim().replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ');
+@@ -53,14 +54,17 @@
+   if (typeof input.start !== 'string' || !TIME_PATTERN.test(input.start)) {
+     throw new TypeError('start must use HH:MM.');
+   }
+-  if (typeof input.end !== 'string' || !TIME_PATTERN.test(input.end)) {
++  if (typeof input.end !== 'string' || !END_TIME_PATTERN.test(input.end)) {
+     throw new TypeError('end must use HH:MM.');
+   }
+   if (typeof input.isAvailable !== 'boolean') {
+     throw new TypeError('isAvailable must be a boolean from canBook.');
+   }
+-  if (!REASON_CODES.includes(input.reasonCode)) {
+-    throw new TypeError('reasonCode must be a deterministic reason code.');
++  if (
++    !REASON_CODES.includes(input.reasonCode)
++    || input.isAvailable !== (input.reasonCode === 'available')
++  ) {
++    throw new TypeError('reasonCode must be valid and agree with isAvailable.');
+   }
+ }
+ 
+@@ -78,9 +82,10 @@
+ }
+ 
+ function hasExpectedStatus(text: string, isAvailable: boolean): boolean {
+-  const saysAvailable = /\bavailable\b/i.test(text);
+   const saysUnavailable = /\bunavailable\b|\bnot\s+available\b|\bcannot\s+be\s+booked\b|\bcan't\s+be\s+booked\b/i.test(text);
+-  return isAvailable ? saysAvailable && !saysUnavailable : saysUnavailable;
++  // Do not let a sentence that contains both positive and negative claims pass.
++  const saysAvailable = /\bavailable\b/i.test(text) && !saysUnavailable;
++  return isAvailable ? saysAvailable : saysUnavailable && !saysAvailable;
+ }
+ 
+ function hasExpectedReason(text: string, reasonCode: AvailabilityReason): boolean {
+@@ -167,5 +172,7 @@
+     return { explanation, source: 'generated' };
+   } catch {
+     return fallback(input);
++  } finally {
++    if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
+   }
+ }
