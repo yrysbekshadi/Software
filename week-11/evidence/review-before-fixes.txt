@@ -1,0 +1,2 @@
+V1 reproduction: pending timeout timers after successful response = 1 (expected 0)
+V2 reproduction: inconsistent input adapter calls = 1 (expected 0); returned source = fallback

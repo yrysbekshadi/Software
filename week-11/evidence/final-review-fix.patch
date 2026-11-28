@@ -1,0 +1,50 @@
+--- a/app/src/explain.ts
++++ b/app/src/explain.ts
+@@ -82,10 +82,15 @@
+ }
+ 
+ function hasExpectedStatus(text: string, isAvailable: boolean): boolean {
+-  const saysUnavailable = /\bunavailable\b|\bnot\s+available\b|\bcannot\s+be\s+booked\b|\bcan't\s+be\s+booked\b/i.test(text);
+-  // Do not let a sentence that contains both positive and negative claims pass.
+-  const saysAvailable = /\bavailable\b/i.test(text) && !saysUnavailable;
+-  return isAvailable ? saysAvailable : saysUnavailable && !saysAvailable;
++  const unavailablePattern = /\bunavailable\b|\bnot\s+available\b|\bcannot\s+be\s+booked\b|\bcan't\s+be\s+booked\b/i;
++  const saysUnavailable = unavailablePattern.test(text);
++  // Remove negative phrases before looking for a positive claim. This lets us
++  // detect both claims in text such as "available but not available".
++  const positiveText = text.replace(/\bunavailable\b|\bnot\s+available\b|\bcannot\s+be\s+booked\b|\bcan't\s+be\s+booked\b/gi, ' ');
++  const saysAvailable = /\bavailable\b/i.test(positiveText);
++
++  if (saysAvailable && saysUnavailable) return false;
++  return isAvailable ? saysAvailable : saysUnavailable;
+ }
+ 
+ function hasExpectedReason(text: string, reasonCode: AvailabilityReason): boolean {
+@@ -95,7 +100,7 @@
+     past_time: /\bpast\b|\balready\s+passed\b/i,
+     too_long: /\btoo\s+long\b|\blonger\s+than\s+120\s+minutes\b/i,
+     room_blocked: /\bblocked\b/i,
+-    overlap: /\boverlap\b|\bconflict\b|\bcannot\s+be\s+confirmed\b/i,
++    overlap: /\boverlap(?:s|ped|ping)?\b|\bconflict\b|\bcannot\s+be\s+confirmed\b/i,
+   };
+   return markers[reasonCode].test(text);
+ }
+--- a/app/src/explain.test.ts
++++ b/app/src/explain.test.ts
+@@ -57,6 +57,7 @@
+     }), mockAdapter);
+ 
+     expect(reasonCode).toBe('overlap');
++    expect(result.source).toBe('generated');
+     expect(result.explanation.toLowerCase()).toContain('unavailable');
+     expect(result.explanation.toLowerCase()).toContain('overlap');
+   });
+@@ -172,7 +173,7 @@
+ 
+   test('F2: mixed available and unavailable claims are rejected', async () => {
+     const contradictoryStatusAdapter: ExplanationAdapter = async () => ({
+-      explanation: 'The room is available but not available because the request overlaps.',
++      explanation: 'The room is available but not available because the request has an overlap.',
+     });
+     const unavailableInput = makeInput({
+       isAvailable: false,

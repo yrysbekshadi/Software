@@ -1,0 +1,16 @@
+PASS E1 available
+PASS E2 overlap
+PASS E3 blocked room
+PASS E4 invalid time
+PASS E5 past time
+PASS E6 empty input rejected before adapter
+PASS E7 500-character input rejected
+PASS E8 timeout uses fallback
+PASS E9 simulated failure uses fallback
+PASS V1 timeout handle is cleared
+PASS V2 inconsistent decision/reason rejected before adapter
+PASS F2 contradictory output falls back
+PASS F2 invented time is rejected
+PASS F2 mixed positive/negative status is rejected
+PASS 24:00 end-of-day input is accepted
+SUMMARY 14 PASS / 0 FAIL (direct Node module checks; not Vitest)

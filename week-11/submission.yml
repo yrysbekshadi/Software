@@ -1,0 +1,59 @@
+# Week 11 submission declaration. Values copied from the latest local checker runs.
+schema: 1
+week: "11"
+
+student:
+  name: "Shadi Yrysbek"
+  student_id: "24B031125"
+  github: "yrysbekshadi"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6"
+  environment: "chat"
+
+reviewer:
+  tool: "ChatGPT"
+  model: "GPT-6"
+  same_model_as_builder: "yes"
+
+project:
+  starting_point: "week-10"
+  baseline_commit: "4d2b1ad"
+  language: "ts"
+  vitest: "3.2.7 (Week 11 local RUN line)"
+
+feature:
+  adapter: "mock"
+  timeout_ms: 800
+  prompt_chosen: "B"
+
+counts:
+  tests_baseline: 18
+  tests_final: 32
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 2
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: "no"
+
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: "2d1b33f"
+  known_fails: []
+
+review_findings:
+  - "V1: app/src/explain.ts left the timeout timer pending after a successful mock response; reproduced by instrumenting setTimeout and clearTimeout."
+  - "V2: app/src/explain.ts passed contradictory isAvailable=true and reasonCode=overlap input to the adapter; reproduced with an adapter call counter."
+  - "V3: app/src/explain.ts cannot force a future adapter to honour AbortSignal; plausible future resilience concern, not a current mock-adapter failure."
+
+honesty:
+  changes_reviewed_by_me: "no"
+  no_key_in_browser: "yes"
+  review_was_read_only: "yes"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"

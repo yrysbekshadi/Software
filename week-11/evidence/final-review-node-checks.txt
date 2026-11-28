@@ -1,0 +1,18 @@
+Final source-review checks (compiled with the globally installed TypeScript compiler)
+
+Command:
+  tsc src/booking.ts src/explain.ts --target ES2022 --module commonjs --lib ES2022,DOM --strict --outDir <temp> --skipLibCheck
+
+Case 1 — overlap mock response:
+Input: { roomLabel: 'Room A-101', start: '10:30', end: '11:30', isAvailable: false, reasonCode: 'overlap' }
+Output: { explanation: 'Room A-101 is unavailable because the request overlaps an existing booking.', source: 'generated' }
+Expected: source = generated
+Observed: PASS
+
+Case 2 — contradictory available/unavailable claims with an otherwise valid overlap reason:
+Adapter output: 'The room is available but not available because the request has an overlap.'
+Output: { explanation: 'The room is unavailable because the request overlaps an existing booking or the booking data cannot be confirmed.', source: 'fallback' }
+Expected: source = fallback
+Observed: PASS
+
+Note: these direct Node checks are not a substitute for rerunning the complete Vitest suite after this final source patch.
