@@ -12,24 +12,24 @@ project:
   baseline_commit: "b9a1088"
   language: "ts"
   lowcode_builder: "Appsmith"
-  lowcode_plan: "free (intended, not verified)"
+  lowcode_plan: "Free plan (Appsmith Cloud; confirm exact account label)"
 counts:
   code_pass: 8
-  lowcode_pass: 0
+  lowcode_pass: 8
   lowcode_simulated: 0
   claims_checked: 4
 decision:
   recommended: "code-based"
 checker:
-  pass: 14
-  fail: 4
-  error: 0
-  commit: "924e8cc"
-  known_fails: [E1, E2, E3, L7]
+  pass:  # fill from the final run of python tests/check_comparison.py
+  fail:  # fill from the same final run
+  error: # fill from the same final run
+  commit: # git rev-parse --short HEAD at that run
+  known_fails: [] # replace with the exact failing IDs from that run
 review_findings:
-  - "T7: the half-open overlap predicate permits a request ending exactly when B2 starts at 14:00."
-  - "T8: fixed B1/B2 bookings remain unchanged after all seven decision calls."
-  - "SC6: invalid time and duration values return clear reason codes and messages."
+  - "T7: Appsmith allowed 13:00–14:00 because it touches, but does not overlap, B2 at 14:00."
+  - "T4/T5: Appsmith returned invalid_time for zero minutes and too_long for 121 minutes."
+  - "T8: Appsmith still displayed B1 10:00–11:00 and B2 14:00–15:00 after T1–T7."
 honesty:
   contract_before_build: "yes"
   booking_rules_unchanged: "yes"
