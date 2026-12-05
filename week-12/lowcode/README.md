@@ -1,0 +1,3 @@
+# Low-code build status — not yet implemented
+
+Appsmith was selected as the intended low-code builder, but an Appsmith project was not created in a signed-in free account during this work session. No export is available. No controls, expressions, screenshots, or T1–T8 runtime results are claimed. The low-code test verdicts are NOT RUN, not PASS and not SIMULATED. To complete Part 4, create the application on the free plan, configure start, duration, roomBlocked, now and immutable B1/B2 data, implement the six ordered rules from the root README, run the same tests, capture a genuine working screenshot and export any supported JSON/configuration here.

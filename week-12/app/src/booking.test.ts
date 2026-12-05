@@ -1,80 +1,25 @@
-import { describe, expect, test } from 'vitest';
-import { canBook } from './booking';
-
-describe('canBook — assistant-generated first suite', () => {
-  test('T01 AC4: touching after an existing booking is available', () => {
-    expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(true);
-  });
-
-  test('T02 AC1: a request starting at the current time is unavailable', () => {
-    expect(canBook({ start: 540, end: 570, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T03 AC1: a zero-duration request is unavailable', () => {
-    expect(canBook({ start: 720, end: 720, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T04 AC1: a reversed request is unavailable', () => {
-    expect(canBook({ start: 750, end: 720, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T05 AC1: a request ending after midnight is unavailable', () => {
-    expect(canBook({ start: 1380, end: 1441, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  // This first generated expectation is deliberately retained for review; compare it with AC2.
-  test('T06 AC2: a request lasting exactly 120 minutes is available', () => {
-    expect(canBook({ start: 720, end: 840, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(true);
-  });
-
-  test('T07 AC2: a request lasting 121 minutes is unavailable', () => {
-    expect(canBook({ start: 720, end: 841, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T08 AC4: touching before an existing booking is available', () => {
-    expect(canBook({ start: 570, end: 600, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(true);
-  });
-
-  test('T09 AC4: a partial overlap is unavailable', () => {
-    expect(canBook({ start: 630, end: 690, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T10 AC4: a request containing an existing booking is unavailable', () => {
-    expect(canBook({ start: 570, end: 690, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T11 AC4: a request inside an existing booking is unavailable', () => {
-    expect(canBook({ start: 615, end: 645, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T12 AC4: an identical interval is unavailable', () => {
-    expect(canBook({ start: 600, end: 660, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T13 AC3: a blocked room is unavailable', () => {
-    expect(canBook({ start: 660, end: 720, now: 540, blocked: true, bookings: [{ start: 600, end: 660 }] })).toBe(false);
-  });
-
-  test('T14 AC4: a request is available when there are no existing bookings', () => {
-    expect(canBook({ start: 630, end: 690, now: 540, blocked: false, bookings: [] })).toBe(true);
-  });
-
-  test('R1 AC4: a malformed existing booking interval is not treated as free', () => {
-    expect(canBook({ start: 630, end: 690, now: 540, blocked: false, bookings: [{ start: Number.NaN, end: 660 }] })).toBe(false);
-  });
-
-  test('AC5: an available check does not change the existing bookings', () => {
-    const bookings = [{ start: 600, end: 660 }];
-    const before = structuredClone(bookings);
-    expect(canBook({ start: 720, end: 780, now: 540, blocked: false, bookings })).toBe(true);
-    expect(bookings).toEqual(before);
-  });
-
-  test('X1 AC1: a valid 120-minute request ending exactly at 24:00 is available', () => {
-    expect(canBook({ start: 1320, end: 1440, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] })).toBe(true);
-  });
-
-  test('X2 AC4: a request between two touching bookings is available', () => {
-    expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings: [{ start: 600, end: 660 }, { start: 720, end: 780 }] })).toBe(true);
-  });
+import {describe,expect,test} from 'vitest';
+import {BOOKINGS} from './booking';
+import {checkAvailability} from './availability';
+const base={now:'09:00',roomBlocked:false,bookings:BOOKINGS};
+describe('Practice 12 shared contract — T1 to T8',()=>{
+ test('T1 valid free interval',()=>expect(checkAvailability({...base,start:'11:30',durationMinutes:60})).toMatchObject({isAvailable:true,reasonCode:'available'}));
+ test('T2 overlap B1',()=>expect(checkAvailability({...base,start:'10:30',durationMinutes:60})).toMatchObject({isAvailable:false,reasonCode:'overlap'}));
+ test('T3 blocked room',()=>expect(checkAvailability({...base,start:'11:30',durationMinutes:60,roomBlocked:true})).toMatchObject({isAvailable:false,reasonCode:'room_blocked'}));
+ test('T4 zero duration invalid',()=>expect(checkAvailability({...base,start:'11:30',durationMinutes:0})).toMatchObject({isAvailable:false,reasonCode:'invalid_time'}));
+ test('T5 121 minutes too long',()=>expect(checkAvailability({...base,start:'11:30',durationMinutes:121})).toMatchObject({isAvailable:false,reasonCode:'too_long'}));
+ test('T6 past start time',()=>expect(checkAvailability({...base,start:'08:00',durationMinutes:30})).toMatchObject({isAvailable:false,reasonCode:'past_time'}));
+ test('T7 endpoint touch B2 is available',()=>expect(checkAvailability({...base,start:'13:00',durationMinutes:60})).toMatchObject({isAvailable:true,reasonCode:'available'}));
+ test('T8 original bookings remain unchanged',()=>{
+  const before=JSON.stringify(BOOKINGS);
+  for(const request of [{start:'11:30',durationMinutes:60},{start:'10:30',durationMinutes:60},{start:'11:30',durationMinutes:60,roomBlocked:true},{start:'11:30',durationMinutes:0},{start:'11:30',durationMinutes:121},{start:'08:00',durationMinutes:30},{start:'13:00',durationMinutes:60}]) checkAvailability({...base,...request});
+  expect(JSON.stringify(BOOKINGS)).toBe(before);
+  expect(BOOKINGS).toEqual([{id:'B1',start:600,end:660},{id:'B2',start:840,end:900}]);
+ });
+});
+describe('edge validation',()=>{
+ test('rejects fractional duration',()=>expect(checkAvailability({...base,start:'11:30',durationMinutes:1.5}).reasonCode).toBe('invalid_time'));
+ test('rejects end after 24:00',()=>expect(checkAvailability({...base,start:'23:30',durationMinutes:60}).reasonCode).toBe('invalid_time'));
+ test('allows exactly 120 minutes',()=>expect(checkAvailability({...base,start:'11:00',durationMinutes:120}).reasonCode).toBe('available'));
+ test('invalid_time has priority over past_time',()=>expect(checkAvailability({...base,start:'08:00',durationMinutes:0}).reasonCode).toBe('invalid_time'));
 });
