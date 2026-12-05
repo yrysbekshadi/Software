@@ -1,0 +1,3 @@
+# Appsmith low-code build
+
+The working Smart Campus Availability Checker is saved in the Appsmith Cloud workspace. The application has Input1, Input2, Input3, Checkbox1, Button1, Text2–Text4 and the BookingLogic JS Object. T1–T7 were run in the app and the unchanged B1/B2 list was inspected for T8. A JSON/app export has not yet been downloaded into this folder because the export action has not been completed. The working configuration and visible result are shown in ../evidence/lowcode-appsmith.png. Appsmith built-in AI was not used.
