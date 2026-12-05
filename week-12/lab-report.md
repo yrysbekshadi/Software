@@ -1,7 +1,7 @@
 # Week 12 — Lab report
 
-**Name:** Student must fill in
-**Group:** Student must fill in
+**Name:** Shadi Yrysbek
+**Group:** KBTU
 **Date:** 6 December 2026
 
 ## 1. Setup
@@ -239,7 +239,7 @@ No functional defect remained in the eight acceptance cases on either build. Ver
 | Secrets | No key or token is included in the code build or Appsmith JS Object; no API key was needed. | ok | ok | app/src/; BookingLogic contains only fictional booking data |
 | Connector access | Code app has no database or external connector. Appsmith was built with inline fictional data and no connected data source. | ok | ok | Imports in app/src/; Appsmith Queries/Data Sources not used |
 | Dependency and platform updates (SCA) | npm audit has not been run on the final Week 12 app. Appsmith is hosted; its underlying platform updates are provider-managed, but the account plan/update details were not checked. | issue | issue | npm audit outstanding; Appsmith account/platform settings not reviewed |
-| Safe manual runtime checks (DAST) | Ordinary functional cases T1–T7 were run. Hostile abc, -5, <img src=x onerror=alert(1)> and browser DAST probes were not run. | issue | issue | §6 test table; hostile-input checks remain outstanding |
+| Safe manual runtime checks (DAST) | Ordinary functional cases T1–T7 were run. Hostile abc, -5, and `<img src=x onerror=alert(1)>` payloads and browser DAST probes were not run. | issue | issue | §6 test table; hostile-input checks remain outstanding |
 
 **Only my own builds and my own account were tested:** yes. No third-party system or another student's app was scanned.
 
@@ -260,13 +260,17 @@ No functional defect remained in the eight acceptance cases on either build. Ver
 
 Prompt sent exactly as supplied by the deck:
 
-    Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+```text
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+```
 
 Answer:
 
-    Both implementations returned the expected outcomes for all eight acceptance cases: the code-based build passed 8/8 in a compiled Node assertion harness, and the Appsmith build passed 8/8 in manual runtime checks. The estimated build-and-repair effort was 55 minutes for code-based (40 implementation + 15 debugging) and 45 minutes for low-code (35 implementation + 10 debugging). These are retrospective estimates, not stopwatch measurements, so the ten-minute difference should be treated cautiously.
+```text
+Both implementations returned the expected outcomes for all eight acceptance cases: the code-based build passed 8/8 in a compiled Node assertion harness, and the Appsmith build passed 8/8 in manual runtime checks. The estimated build-and-repair effort was 55 minutes for code-based (40 implementation + 15 debugging) and 45 minutes for low-code (35 implementation + 10 debugging). These are retrospective estimates, not stopwatch measurements, so the ten-minute difference should be treated cautiously.
 
-    The code-based implementation is easier to review and port because validation, availability rules and UI are separate source files tracked in Git. Appsmith made the form layout quick to assemble and its JS Object implemented the same ordered rules, but the app remains in the hosted workspace: Git integration has not been configured and an export has not yet been saved. Neither result proves that one platform is inherently safer. The code app still needs an npm audit and hostile-input checks; Appsmith still needs share-permission review, plan confirmation and hostile-input checks. Both builds use fictional data and no external connectors. The code-based option is recommended for this repository task because its source and change history are portable and directly reviewable, while the Appsmith version is a successful prototype with outstanding export and security evidence.
+The code-based implementation is easier to review and port because validation, availability rules and UI are separate source files tracked in Git. Appsmith made the form layout quick to assemble and its JS Object implemented the same ordered rules, but the app remains in the hosted workspace: Git integration has not been configured and an export has not yet been saved. Neither result proves that one platform is inherently safer. The code app still needs an npm audit and hostile-input checks; Appsmith still needs share-permission review, plan confirmation and hostile-input checks. Both builds use fictional data and no external connectors. The code-based option is recommended for this repository task because its source and change history are portable and directly reviewable, while the Appsmith version is a successful prototype with outstanding export and security evidence.
+```
 
 ### 9.3 Its claims, checked
 
