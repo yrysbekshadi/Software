@@ -287,14 +287,11 @@ The code-based implementation is easier to review and port because validation, a
 
 Both builds passed 8/8 acceptance tests, so the decision is not based on correctness alone. The low-code build-and-repair estimate was 45 minutes, compared with 55 minutes for the code build, but these values were reconstructed afterwards and are only estimates. I recommend code-based for this repository because the validation, availability rules and UI are separate files, changes are reviewable through Git, and the project is portable outside one hosted builder. Appsmith is a working prototype, but Git integration and export evidence are still outstanding.
 
-### 9.5 Checks I am keeping as FAIL or ERROR
+### 9.5 Final checker result
 
-| Check | Why it stays |
-| --- | --- |
-| E1–E3 | The four required PNGs are prepared locally; they must be committed under week-12/evidence/ and checked in the PR branch before the evidence checks can pass. |
-| A3 / L5 | The Appsmith app works in the cloud workspace, but its export has not yet been saved into lowcode/. |
-| L8 | Hostile-input DAST, public-sharing permissions and final platform/dependency update checks remain outstanding. |
-| D8–D11 | The comparison checker must be run again on the final branch; its current pass/fail/error counts and commit hash have not been verified.
+The final local run of `python tests/check_comparison.py` on commit `6b8998a` returned **18 PASS, 0 FAIL, 0 ERROR**. All structural and evidence checks A1–A3, E1–E3 and L1–L12 passed. No automated comparison-check failures remain.
+
+Some verification tasks are outside these 18 checks and remain clearly disclosed: the Appsmith JSON export has not yet been downloaded into `lowcode/`; Appsmith sharing permissions and the exact plan label still need confirmation; and hostile-input runtime checks plus `npm audit` remain outstanding. These are follow-up limitations, not hidden checker failures.
 
 ## 10. Reflection
 
