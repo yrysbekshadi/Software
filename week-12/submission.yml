@@ -1,8 +1,8 @@
 schema: 1
 week: "12"
 student:
-  name: ""
-  student_id: ""
+  name: "Shadi Yrysbek"
+  student_id: "24B031125"
   github: "yrysbekshadi"
 assistant:
   tool: "ChatGPT"
