@@ -2,7 +2,7 @@
 
 **Name:** Student must fill in
 **Group:** Student must fill in
-**Date:** 5 December 2026
+**Date:** 6 December 2026
 
 ## 1. Setup
 
@@ -11,10 +11,10 @@
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
 | Baseline commit — Part 1, step 5 | `b9a1088` |
 | Code-based stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
-| Low-code builder | Appsmith (selected, not configured) |
+| Low-code builder | Appsmith Cloud — Free plan (exact plan label still needs confirmation in account settings) |
 | Assistant (tool) | ChatGPT |
 | Its exact model (with its version, or `not displayed`) | GPT-6 |
-| Where the code build ran (Bolt.new / my computer / Codespace) | ChatGPT-assisted development workspace; browser runtime not launched |
+| Where the code build ran (Bolt.new / my computer / Codespace) | My computer, Windows, local Vite development server (localhost:5173) |
 
 ## 2. Task 1 — the baseline
 
@@ -56,25 +56,25 @@ As a campus student, I want to enter a future start time and whole-minute durati
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | The `start` and `now` time inputs; `past_time` if start <= now. | Planned time pickers and same comparison; not configured. |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | Integer duration input; first invalid_time validation, then too_long if >120. | Planned integer input and same validation; not configured. |
-| SC3 | Overlapping bookings are unavailable. | `start < booking.end && end > booking.start`; returns overlap. | Planned same half-open interval expression; not configured. |
-| SC4 | Blocked room is unavailable. | `roomBlocked` checkbox; room_blocked checked before overlap. | Planned boolean switch; not configured. |
-| SC5 | Display a clear decision without changing existing bookings. | Displays `isAvailable`, `reasonCode`, `message`; fixed bookings are not mutated. | Planned read-only B1/B2 data and result fields; not configured. |
-| SC6 | Invalid input receives understandable feedback. | Validation returns reasonCode and a clear message. | Planned validation message and reason-code widgets; not configured. |
+| SC1 | Start time must be in the future. | The start and now time inputs; past_time if start <= now. | Input1 start and Input3 current-time fields; BookingLogic.checkAvailability() returns past_time if start <= now. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Integer duration input; invalid_time validation first, then too_long if >120. | Input2 has Number data type; JS checks integer, positive value and the 120-minute maximum in the same order. |
+| SC3 | Overlapping bookings are unavailable. | start < booking.end && end > booking.start; returns overlap. | BookingLogic uses the same half-open overlap condition over B1 and B2. |
+| SC4 | Blocked room is unavailable. | roomBlocked checkbox; room_blocked checked before overlap. | Checkbox1 drives the room_blocked rule before overlap. |
+| SC5 | Display a clear decision without changing existing bookings. | Displays isAvailable, reasonCode, message; fixed bookings are not mutated. | Stores the result in availabilityResult, displays decision, reason code and message in Text2–Text4; B1/B2 remain read-only constants in the JS function. |
+| SC6 | Invalid input receives understandable feedback. | Validation returns reasonCode and a clear message. | Time parsing and duration checks return invalid_time; the button shows a warning and the text widgets show the reason and message. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | `HH:MM` | HTML time input | Planned time picker |
-| `durationMinutes` | Whole-number minutes | Numeric input, step 1 | Planned number input with integer validation |
-| `roomBlocked` | yes / no | Checkbox | Planned switch |
-| `now` | `HH:MM` | Time input, default 09:00 | Planned time picker, default 09:00 |
-| `bookings` | Fixed, never changed | Frozen B1 10:00–11:00 and B2 14:00–15:00 | Planned read-only fixed data; not configured |
-| `isAvailable` | true / false | Boolean in result object and displayed in UI | Planned boolean binding |
-| `reasonCode` | Six exact codes | ReasonCode type and displayed text | Planned text binding |
-| `message` | Clear sentence | Deterministic message returned by checkAvailability | Planned text binding |
+| `start` | `HH:MM` | HTML time input | Input1 — text field, default 11:30 |
+| `durationMinutes` | Whole-number minutes | Numeric input, step 1 | Input2 — Number data type, default 60; JS validates whole minutes |
+| `roomBlocked` | yes / no | Checkbox | Checkbox1 — default unchecked |
+| `now` | `HH:MM` | Time input, default 09:00 | Input3 — text field, default 09:00 |
+| `bookings` | Fixed, never changed | Frozen B1 10:00–11:00 and B2 14:00–15:00 | Local JS constant: B1 600–660 and B2 840–900; no booking mutation action exists |
+| `isAvailable` | true / false | Boolean in result object and displayed in UI | Returned in the stored availabilityResult; UI renders Available/Unavailable |
+| `reasonCode` | Six exact codes | ReasonCode type and displayed text | Displayed by Text3 from appsmith.store.availabilityResult.reasonCode |
+| `message` | Clear sentence | Deterministic message returned by checkAvailability | Displayed by Text4 from the stored result |
 
 ### Frozen T1–T8 inputs and expected results
 
@@ -142,7 +142,7 @@ Created validation.ts for time parsing and the first three ordered rules; availa
 
 ### 4.5 Desktop and narrow screens
 
-The supplied desktop screenshot shows the Week 12 form using Start time, Duration (minutes), Current time and Room blocked controls. For the 11:30 start and 60-minute duration, the UI displays Available, `isAvailable: true`, `reasonCode: available`, and the explanatory message. It is saved as `evidence/code-desktop.png`. Responsive CSS uses a one-column form below 560px, but a genuine narrow-screen screenshot is still outstanding.
+The supplied desktop screenshot shows the Week 12 form using Start time, Duration (minutes), Current time and Room blocked controls. For the 11:30 start and 60-minute duration, the UI displays Available, isAvailable=true, reasonCode=available, and the explanatory message. It is saved as evidence/code-desktop.png. A genuine narrow-screen capture was taken in Edge responsive mode at 390 × 844 px; the one-column controls and result are visible in the mobile viewport. It is saved as evidence/code-narrow.png.
 
 ## 5. Task 4 — the low-code build
 
@@ -150,97 +150,98 @@ The supplied desktop screenshot shows the Week 12 form using Start time, Duratio
 
 | | |
 | --- | --- |
-| Builder | Appsmith (selected; no project created) |
-| Plan (must be a free one: say so) | Intended free/Community plan; account and plan not verified |
-| Built-in AI used (`no`, or `yes` and for what) | no |
-| Export (what is in `lowcode/`) | README explains no export is available because a project was not created. |
+| Builder | Appsmith Cloud |
+| Plan (must be a free one: say so) | Free plan used; verify the exact plan label in the Appsmith account before final submission. |
+| Built-in AI used (no, or yes and for what) | no |
+| Export (what is in lowcode/) | The working app is saved in the Appsmith Cloud workspace. A JSON/app export has not yet been downloaded into lowcode/; the export step remains outstanding. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | Not configured; planned time picker bound to start. |
-| Duration control | Not configured; planned whole-number input bound to durationMinutes. |
-| Room-status control | Not configured; planned boolean switch bound to roomBlocked. |
-| Current-time control | Not configured; planned time picker, default 09:00, bound to now. |
-| Bookings data (where B1 and B2 live) | Not configured; planned immutable local data B1 600–660 and B2 840–900. |
-| Availability workflow (the rules, in order) | Not configured; required sequence invalid_time, past_time, too_long, room_blocked, overlap, available. |
-| Expressions or scripts (paste each one) | No expression was entered in the builder. Required overlap expression: `startMinutes < booking.end && endMinutes > booking.start`. |
+| Start-time control | Input1, label Start time (HH:MM), default 11:30. |
+| Duration control | Input2, label Duration (minutes), Number data type, default 60. |
+| Room-status control | Checkbox1, label Room blocked, default unchecked. |
+| Current-time control | Input3, label Current time (HH:MM), default 09:00. |
+| Bookings data (where B1 and B2 live) | Local bookings array in JS Object BookingLogic: B1 {start:600,end:660} and B2 {start:840,end:900}. The function does not mutate the array. |
+| Availability workflow (the rules, in order) | Implemented in BookingLogic.checkAvailability(): invalid_time (including end > 24:00), past_time, too_long, room_blocked, overlap, available. |
+| Expressions or scripts (paste each one) | Button1 calls BookingLogic.checkAvailability(). The overlap predicate is bookings.some(b => start < b.end && end > b.start). The result is stored by storeValue("availabilityResult", result) and displayed by Text2–Text4 using appsmith.store.availabilityResult. |
 
 ### 5.3 What the builder cannot implement
 
 | Requirement | What I did instead |
 | --- | --- |
-| I could not create or configure an Appsmith project in a signed-in free account in this session. | No substitute implementation was claimed. Low-code work and tests remain NOT RUN. |
+| No contract requirement was found to be impossible in the Appsmith UI or JS Object. | The required controls, ordered decision rules, result fields and fixed booking list are implemented. The app is a single-user demonstration; no database, multi-user booking persistence or external connector was added because the contract does not require them. |
+| Export and Git-based versioning have not yet been verified. | The app remains saved in the Appsmith Cloud workspace; the export artifact and Git connection are still outstanding. evidence/lowcode-appsmith.png captures the working editor and visible result. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-The entire low-code implementation is incomplete. No Appsmith app, controls, expressions, export or runtime screenshot was created. All low-code test verdicts are NOT RUN, not PASS or SIMULATED.
+The visible T1–T7 results were produced by running the Appsmith JS function from the app, not by typing a result into the page. After those checks, the fixed B1 and B2 booking list was still displayed with the original times, supporting T8. No check result was mocked or simulated. The Appsmith JSON export and security probes with hostile inputs remain outstanding.
 
 ## 6. Task 5 — the identical tests
 
-Code observations below are from a compiled TypeScript module exercised by a Node assertion harness. This is not a Vitest run and not a browser test. T8 compares fixed booking values before and after all seven decisions.
+Code observations on the code-based side are from a compiled TypeScript module exercised by a Node assertion harness; this is not a Vitest run. Low-code observations below were produced by running BookingLogic.checkAvailability() in the Appsmith app. T8 was checked by looking at the booking list after T1–T7.
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | Available · `available` | PASS | App not built | NOT RUN |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · `overlap`, B1 | PASS | App not built | NOT RUN |
-| T3 | 11:30, 60 min, blocked=yes | Unavailable · `room_blocked` | Unavailable · `room_blocked` | PASS | App not built | NOT RUN |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | `invalid_time` | PASS | App not built | NOT RUN |
-| T5 | 11:30, 121 min | validation error · `too_long` | `too_long` | PASS | App not built | NOT RUN |
-| T6 | 08:00, 30 min | validation error · `past_time` | `past_time` | PASS | App not built | NOT RUN |
-| T7 | 13:00, 60 min | Available · `available` | Available · `available`, ends exactly at B2 start | PASS | App not built | NOT RUN |
-| T8 | after T1–T7 | B1 and B2 unchanged · `unchanged` | B1 10:00–11:00 and B2 14:00–15:00 unchanged | PASS | App not built | NOT RUN |
+| T1 | 11:30, 60 min | Available · available | Available · available | PASS | Available · available; Appsmith returned the expected success result | PASS |
+| T2 | 10:30, 60 min | Unavailable · overlap | Unavailable · overlap, B1 | PASS | Unavailable · overlap; warning reported existing booking overlap | PASS |
+| T3 | 11:30, 60 min, blocked=yes | Unavailable · room_blocked | Unavailable · room_blocked | PASS | Unavailable · room_blocked; warning reported Room A-101 is blocked | PASS |
+| T4 | 11:30, 0 min | validation error · invalid_time | invalid_time | PASS | Unavailable · invalid_time; warning reported invalid time or duration | PASS |
+| T5 | 11:30, 121 min | validation error · too_long | too_long | PASS | Unavailable · too_long; warning reported duration cannot exceed 120 minutes | PASS |
+| T6 | 08:00, 30 min | validation error · past_time | past_time | PASS | Unavailable · past_time; warning reported start must be in the future | PASS |
+| T7 | 13:00, 60 min | Available · available | Available · available, ends exactly at B2 start | PASS | Available · available; 13:00–14:00 touches B2 start without overlap | PASS |
+| T8 | after T1–T7 | B1 and B2 unchanged · unchanged | B1 10:00–11:00 and B2 14:00–15:00 unchanged | PASS | After T1–T7 the app still displayed B1 10:00–11:00 and B2 14:00–15:00; the JS function contains no booking mutation | PASS |
 
 ## 7. Task 6 — the engineering effort
 
 ### 7.1 Minutes per phase
 
-The code-based figures below are **retrospective estimates**, not stopwatch measurements. Low-code shows `0` because no Appsmith setup, implementation, debugging or testing phase was performed; it does not mean a working low-code app was completed in zero minutes.
+These are retrospective estimates, not stopwatch measurements. They are labelled as estimates because the phases were not timed contemporaneously. Whole minutes are used for both builds.
 
 | Phase | Code-based | Low-code |
 | --- | ---: | ---: |
-| Setup | 10 | 0 |
-| Implementation | 40 | 0 |
-| Debugging | 15 | 0 |
-| Testing | 20 | 0 |
+| Setup | 10 | 10 |
+| Implementation | 40 | 35 |
+| Debugging | 15 | 10 |
+| Testing | 20 | 15 |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | 8/8 in direct Node harness | 0/8; all NOT RUN |
-| Unresolved defects (a number) | 2 | 1 |
+| Acceptance tests passed (N/8, as in §6) | 8/8 in direct Node harness | 8/8 in Appsmith runtime |
+| Unresolved defects (a number) | 0 | 0 |
 
-The code-based count of 2 represents outstanding verification items (full Vitest/build verification and narrow-screen/browser verification), not two confirmed functional defects. The low-code count of 1 represents the blocking incomplete implementation: no Appsmith project exists yet.
+No functional defect remained in the eight acceptance cases on either build. Verification limitations (Vitest/build, security probes, Appsmith export and plan confirmation) are listed separately and are not counted as confirmed functional defects.
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | Inspect source changes with `git diff` and review the GitHub pull request; automated Vitest verification remains outstanding. | Not reviewed: no Appsmith project or configured workflow exists. |
-| How it is exported | The source is available as TypeScript/React files in the Git repository; no verified production bundle is claimed. | No export: no Appsmith project was created. |
-| How it is version-controlled | Git commits on branch `week-12`; changes are submitted through PR #19. | Not version-controlled: no project export or builder history was created. |
+| How a change is reviewed | Review git diff, inspect the validation and availability modules, and run the automated test suite; full Vitest verification remains outstanding. | Review widget properties and the BookingLogic JS Object in the Appsmith editor; run the function and inspect its Response/Logs and on-page output for each test. |
+| How it is exported | Source files are stored in the Git repository; a production build can be generated with Vite. | App is saved in Appsmith Cloud. A JSON/app export has not yet been downloaded into lowcode/; this remains a submission task. |
+| How it is version-controlled | Git commits on branch week-12; changes are submitted through PR #19. | Appsmith Cloud workspace saves the app; the visible Connect Git option has not been configured, so repository-based versioning is not yet established. |
 
 ### 7.4 Measured or impression
 
 | Statement | Kind |
 | --- | --- |
-| The compiled Node assertion harness recorded 8/8 expected code-based outcomes; the low-code side has 0/8 because all eight cases are NOT RUN. | measured |
-| Separating validation, availability rules and UI into three files makes the code-based implementation easier to inspect and change. | impression |
+| The Appsmith runtime returned the expected reason codes for T1–T7; after those tests, B1 and B2 still displayed their original 10:00–11:00 and 14:00–15:00 intervals for T8. | measured |
+| The Appsmith widget editor felt quicker for laying out a small form, while keeping the rules in one JS Object made the rule order easy to find but less modular than the code-based files. | impression |
 
 ## 8. Task 7 — the security review
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | Inspected strict time/number validation and JSX text rendering; no innerHTML. No live XSS payload was entered. | ok | n/a | `app/src/validation.ts`, `app/src/App.tsx`; low-code app absent. |
-| Permissions and public sharing | No code app deployed or shared; no builder app exists to inspect. | n/a | n/a | No deployment or sharing configuration. |
-| Secrets | Inspected the new app source; no key or token is needed or included. | ok | n/a | `app/src/`; no low-code project. |
-| Connector access | Code app uses no database or external connector. | ok | n/a | Imports and source files in `app/src/`. |
-| Dependency and platform updates (SCA) | npm audit not run because dependencies and registry access were unavailable; platform not configured. | issue | n/a | `npm audit` outstanding; no builder settings. |
-| Safe manual runtime checks (DAST) | Function harness exercised ordinary inputs; hostile inputs and browser DAST were not run. | issue | n/a | §6 harness; no live app or low-code runtime. |
+| Input validation and output handling | Code: strict time/number validation and JSX text rendering inspected; hostile payloads were not entered. Low-code: Number input plus JS checks for integer/positive duration, valid HH:MM and end <=24:00; T4/T5 tested, but abc, -5 and XSS payload were not tested. | issue | issue | app/src/validation.ts, app/src/App.tsx, Appsmith BookingLogic and T4/T5 runs |
+| Permissions and public sharing | No code app deployed publicly. Appsmith Share settings and anonymous/public access were not fully inspected. | n/a | issue | Local Vite app; Appsmith Share settings still need review |
+| Secrets | No key or token is included in the code build or Appsmith JS Object; no API key was needed. | ok | ok | app/src/; BookingLogic contains only fictional booking data |
+| Connector access | Code app has no database or external connector. Appsmith was built with inline fictional data and no connected data source. | ok | ok | Imports in app/src/; Appsmith Queries/Data Sources not used |
+| Dependency and platform updates (SCA) | npm audit has not been run on the final Week 12 app. Appsmith is hosted; its underlying platform updates are provider-managed, but the account plan/update details were not checked. | issue | issue | npm audit outstanding; Appsmith account/platform settings not reviewed |
+| Safe manual runtime checks (DAST) | Ordinary functional cases T1–T7 were run. Hostile abc, -5, <img src=x onerror=alert(1)> and browser DAST probes were not run. | issue | issue | §6 test table; hostile-input checks remain outstanding |
 
-**Only my own builds and my own account were tested:** yes.
+**Only my own builds and my own account were tested:** yes. No third-party system or another student's app was scanned.
 
 ## 9. Comparison and recommendation
 
@@ -248,50 +249,50 @@ The code-based count of 2 represents outstanding verification items (full Vitest
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | 8/8 direct Node harness | 0/8, NOT RUN | §6; no builder project |
-| Build and repair time | 55 min (40 implementation + 15 debugging; retrospective estimate) | 0 min (not started) | §7.1 |
-| Customization | Separate validation, logic and UI modules | Not evaluated | Files in `app/src/`; no low-code build |
-| Security controls | JSX text output; no connectors; SCA and DAST outstanding | Not evaluated | §8 |
-| Versioning / portability | Git branch and source files | No project export or version history | Git branch; lowcode/README.md |
-| Ongoing cost | Existing open-source project toolchain; no paid service used | Intended free plan, not verified | `package.json`; no Appsmith account evidence |
+| Functional tests | 8/8 in direct Node assertion harness | 8/8 in Appsmith runtime | §6 |
+| Build and repair time | 55 min (40 implementation + 15 debugging; retrospective estimate) | 45 min (35 implementation + 10 debugging; retrospective estimate) | §7.1 |
+| Customization | Separate validation, availability and UI modules; direct source-level changes. | Widgets and one JS Object; quick layout, but rules are more concentrated in one object. | app/src/; Appsmith editor and BookingLogic |
+| Security controls | JSX text rendering and no connectors; SCA and hostile-input DAST outstanding. | No connectors or secrets; input/share-permission checks and hostile-input DAST outstanding. | §8 |
+| Versioning / portability | Git branch and source files; portable TypeScript/React project. | Saved in Appsmith Cloud; Connect Git not configured and JSON export not yet saved to lowcode/. | Git branch; Appsmith editor; export pending |
+| Ongoing cost | Existing open-source project toolchain; no paid service used. | Appsmith Cloud Free plan used; confirm exact plan label in account settings. | package.json; Appsmith account |
 
 ### 9.2 The comparison prompt and the answer
 
 Prompt sent exactly as supplied by the deck:
 
-```text
-Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
-```
+    Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 
 Answer:
 
-```text
-The code-based implementation has direct evidence for the deterministic contract: T1–T8 returned the expected outcomes in a compiled Node assertion harness, including the endpoint-touching case T7 and the immutable-data case T8. The implementation is split into validation, decision logic and UI, which makes the rule order inspectable. However, the full Vitest suite, production build, browser screenshots, dependency audit and runtime XSS probes remain outstanding. The low-code implementation cannot be judged for correctness, maintainability, portability, cost or security because an Appsmith project was not created. Therefore it would be unsupported to claim that low-code was faster, safer, less portable or more expensive in this comparison. Evidence still needed includes an Appsmith export or configuration capture, T1–T8 runtime results, free-plan and sharing settings, connector permissions, and platform update documentation. The code-based option is the only currently tested implementation, but this is not a balanced comparison of two completed builds.
-```
+    Both implementations returned the expected outcomes for all eight acceptance cases: the code-based build passed 8/8 in a compiled Node assertion harness, and the Appsmith build passed 8/8 in manual runtime checks. The estimated build-and-repair effort was 55 minutes for code-based (40 implementation + 15 debugging) and 45 minutes for low-code (35 implementation + 10 debugging). These are retrospective estimates, not stopwatch measurements, so the ten-minute difference should be treated cautiously.
+
+    The code-based implementation is easier to review and port because validation, availability rules and UI are separate source files tracked in Git. Appsmith made the form layout quick to assemble and its JS Object implemented the same ordered rules, but the app remains in the hosted workspace: Git integration has not been configured and an export has not yet been saved. Neither result proves that one platform is inherently safer. The code app still needs an npm audit and hostile-input checks; Appsmith still needs share-permission review, plan confirmation and hostile-input checks. Both builds use fictional data and no external connectors. The code-based option is recommended for this repository task because its source and change history are portable and directly reviewable, while the Appsmith version is a successful prototype with outstanding export and security evidence.
 
 ### 9.3 Its claims, checked
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| T7 ends exactly at B2's start and is available. | Ran start 13:00, duration 60, with B2 at 14:00; function returned available. | confirmed |
-| React UI uses text interpolation, not innerHTML. | Inspected App.tsx; result message is rendered as JSX text. Runtime XSS test is still outstanding. | confirmed |
-| Appsmith was faster, safer or less portable than the code build. | No Appsmith project, export, time record or sharing settings were observed. | unsupported |
-| T8 does not modify the fixed bookings. | Compared frozen booking values before and after seven decision calls. | confirmed |
+| T7 is available when a 13:00–14:00 request touches B2's 14:00 start. | Entered 13:00, 60 minutes, current time 09:00; Appsmith returned available. | confirmed |
+| The Appsmith implementation handles the blocked-room rule before overlap. | Turned on Room blocked for 11:30/60; Appsmith returned room_blocked, even though that request does not overlap B1 or B2. | confirmed |
+| Appsmith passed all eight contract cases and left the fixed booking data unchanged. | Ran T1–T7 in the app and checked that B1/B2 still displayed their original times for T8. | confirmed |
+| The Appsmith workspace is on the Free plan and supports a portable JSON export. | The app is created in Appsmith Cloud, but the exact plan label and an export file have not yet been verified. | plausible |
 
 ### 9.4 My recommendation
 
 **Recommended:** code-based
 
-For the current evidence, I recommend the code-based approach. It produced 8/8 expected results in the compiled Node harness, including T7's endpoint-touching case and T8's unchanged bookings. The code also separates validation, availability logic and UI, and it is versioned in Git. This is only a provisional choice: low-code was not built, no fair time comparison was measured, and the code still needs a full Vitest run, browser checks, SCA and DAST.
+Both builds passed 8/8 acceptance tests, so the decision is not based on correctness alone. The low-code build-and-repair estimate was 45 minutes, compared with 55 minutes for the code build, but these values were reconstructed afterwards and are only estimates. I recommend code-based for this repository because the validation, availability rules and UI are separate files, changes are reviewable through Git, and the project is portable outside one hosted builder. Appsmith is a working prototype, but Git integration and export evidence are still outstanding.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| E2 | The desktop screenshot is present, but a genuine narrow-screen screenshot is still missing. |
-| E3 | No low-code app or working screenshot exists. |
-| L7 | Phase values are retrospective estimates for code-based work; low-code phases were not performed and are recorded as zero. |
+| E1–E3 | The four required PNGs are prepared locally; they must be committed under week-12/evidence/ and checked in the PR branch before the evidence checks can pass. |
+| A3 / L5 | The Appsmith app works in the cloud workspace, but its export has not yet been saved into lowcode/. |
+| L8 | Hostile-input DAST, public-sharing permissions and final platform/dependency update checks remain outstanding. |
+| D8–D11 | The comparison checker must be run again on the final branch; its current pass/fail/error counts and commit hash have not been verified.
 
 ## 10. Reflection
 
-**AI-prepared reflection draft — student must rewrite in their own words before submission.** The AI generated the TypeScript validation, decision function, fixed B1/B2 data, React controls and contract tests. One important detail was preserving the specified rule order: invalid input must be checked before past time, and too_long comes after past_time. I verified the compiled functions with a Node assertion harness. T7 was useful because a request that ends at 14:00 must not overlap B2, which starts at 14:00. T8 checked that no decision changed the booking data. I did not run Vitest, the browser UI, or the low-code build, so those parts remain unverified and must not be described as completed.
+**AI-prepared draft — rewrite this in your own words before submission.** AI helped create the React validation and availability modules, then guided the Appsmith interface and its JavaScript rules. I checked that both builds used the same booking data and the same rule order. In Appsmith, T2 returned overlap, T4 returned invalid_time, and T7 returned available when the request ended exactly at 14:00. I also checked the booking list after the tests: B1 and B2 still had their original times, so T8 passed. One limitation is that I have not yet tested hostile inputs or public sharing permissions. The low-code app still needs an export, and the time comparison is only a retrospective estimate.
+
