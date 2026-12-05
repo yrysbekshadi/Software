@@ -21,15 +21,15 @@ counts:
 decision:
   recommended: "code-based"
 checker:
-  pass: 0
-  fail: 0
+  pass: 14
+  fail: 4
   error: 0
   commit: "pending"
   known_fails: [E1, E2, E3, L7]
 review_findings:
-  - "T7: the half-open interval predicate permits a request ending exactly when B2 starts at 14:00."
+  - "T7: the half-open overlap predicate permits a request ending exactly when B2 starts at 14:00."
   - "T8: fixed B1/B2 bookings remain unchanged after all seven decision calls."
-  - "SC6: invalid time and duration values return a clear message and reason code."
+  - "SC6: invalid time and duration values return clear reason codes and messages."
 honesty:
   contract_before_build: "yes"
   booking_rules_unchanged: "yes"
