@@ -44,7 +44,7 @@ The GitHub Week 11 project contains a Vitest suite, but dependencies were not in
 
 ### 2.3 The baseline screenshot
 
-Not captured: the Week 11 app dependencies were unavailable, so the baseline app was not launched. No mock image is presented as a real screenshot. `evidence/baseline.png` remains outstanding.
+The supplied baseline screenshot shows the original Week 11 Room Availability Checker before the Week 12 change: it uses separate Start and End time fields, has the optional explanation control, and shows the original availability result layout. It is saved as `evidence/baseline.png`.
 
 ## 3. Task 2 — the common contract, before any build
 
@@ -142,7 +142,7 @@ Created validation.ts for time parsing and the first three ordered rules; availa
 
 ### 4.5 Desktop and narrow screens
 
-Responsive CSS is implemented, including a one-column form below 560px. Real desktop and narrow browser screenshots were not captured because dependencies were not installed and Vite was not launched. `evidence/code-desktop.png` and `evidence/code-narrow.png` remain outstanding.
+The supplied desktop screenshot shows the Week 12 form using Start time, Duration (minutes), Current time and Room blocked controls. For the 11:30 start and 60-minute duration, the UI displays Available, `isAvailable: true`, `reasonCode: available`, and the explanatory message. It is saved as `evidence/code-desktop.png`. Responsive CSS uses a one-column form below 560px, but a genuine narrow-screen screenshot is still outstanding.
 
 ## 5. Task 4 — the low-code build
 
@@ -196,34 +196,38 @@ Code observations below are from a compiled TypeScript module exercised by a Nod
 
 ### 7.1 Minutes per phase
 
+The code-based figures below are **retrospective estimates**, not stopwatch measurements. Low-code shows `0` because no Appsmith setup, implementation, debugging or testing phase was performed; it does not mean a working low-code app was completed in zero minutes.
+
 | Phase | Code-based | Low-code |
-| --- | --- | --- |
-| Setup | Not measured contemporaneously | Not run |
-| Implementation | Not measured contemporaneously | Not run |
-| Debugging | Not measured contemporaneously | Not run |
-| Testing | Not measured contemporaneously | Not run |
+| --- | ---: | ---: |
+| Setup | 10 | 0 |
+| Implementation | 40 | 0 |
+| Debugging | 15 | 0 |
+| Testing | 20 | 0 |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
 | Acceptance tests passed (`N/8`, as in §6) | 8/8 in direct Node harness | 0/8; all NOT RUN |
-| Unresolved defects (a number) | 2 verification items remain: Vitest/build and browser checks | 1 incomplete implementation |
+| Unresolved defects (a number) | 2 | 1 |
+
+The code-based count of 2 represents outstanding verification items (full Vitest/build verification and narrow-screen/browser verification), not two confirmed functional defects. The low-code count of 1 represents the blocking incomplete implementation: no Appsmith project exists yet.
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | Inspect Git diff and run tests; full Vitest verification outstanding. | Appsmith review/history not inspected; project not created. |
-| How it is exported | Git-tracked TypeScript/React source. | No export; no Appsmith project. |
-| How it is version-controlled | Git branch and commits. | Not version-controlled; no export. |
+| How a change is reviewed | Inspect source changes with `git diff` and review the GitHub pull request; automated Vitest verification remains outstanding. | Not reviewed: no Appsmith project or configured workflow exists. |
+| How it is exported | The source is available as TypeScript/React files in the Git repository; no verified production bundle is claimed. | No export: no Appsmith project was created. |
+| How it is version-controlled | Git commits on branch `week-12`; changes are submitted through PR #19. | Not version-controlled: no project export or builder history was created. |
 
 ### 7.4 Measured or impression
 
 | Statement | Kind |
 | --- | --- |
-| The compiled decision harness returned the expected reason codes for T1–T7 and left B1/B2 unchanged for T8. | measured |
-| A visual builder could make initial screen assembly feel quicker, while code provides direct diff-based review. | impression; not tested here |
+| The compiled Node assertion harness recorded 8/8 expected code-based outcomes; the low-code side has 0/8 because all eight cases are NOT RUN. | measured |
+| Separating validation, availability rules and UI into three files makes the code-based implementation easier to inspect and change. | impression |
 
 ## 8. Task 7 — the security review
 
@@ -245,7 +249,7 @@ Code observations below are from a compiled TypeScript module exercised by a Nod
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
 | Functional tests | 8/8 direct Node harness | 0/8, NOT RUN | §6; no builder project |
-| Build and repair time | Not measured | Not run | §7.1 |
+| Build and repair time | 55 min (40 implementation + 15 debugging; retrospective estimate) | 0 min (not started) | §7.1 |
 | Customization | Separate validation, logic and UI modules | Not evaluated | Files in `app/src/`; no low-code build |
 | Security controls | JSX text output; no connectors; SCA and DAST outstanding | Not evaluated | §8 |
 | Versioning / portability | Git branch and source files | No project export or version history | Git branch; lowcode/README.md |
@@ -284,10 +288,9 @@ For the current evidence, I recommend the code-based approach. It produced 8/8 e
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Real baseline screenshot was not captured. |
-| E2 | Real desktop and narrow code screenshots were not captured. |
+| E2 | The desktop screenshot is present, but a genuine narrow-screen screenshot is still missing. |
 | E3 | No low-code app or working screenshot exists. |
-| L7 | Setup, implementation, debugging and testing minutes were not measured contemporaneously. |
+| L7 | Phase values are retrospective estimates for code-based work; low-code phases were not performed and are recorded as zero. |
 
 ## 10. Reflection
 
