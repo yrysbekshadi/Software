@@ -1,0 +1,19 @@
+Command:
+  tsc src/validation.ts src/availability.ts src/booking.ts --target ES2022 --module commonjs --strict --outDir <temp> --skipLibCheck
+
+TypeScript compilation: exited 0 (no diagnostics).
+
+Node assertion harness output:
+T1 PASS available | Room A-101 is available 11:30–12:30.
+T2 PASS overlap | This request overlaps B1 (10:00–11:00).
+T3 PASS room_blocked | Room A-101 is blocked.
+T4 PASS invalid_time | Enter a valid start time and a whole duration that ends by 24:00.
+T5 PASS too_long | A booking can last at most 120 minutes.
+T6 PASS past_time | Choose a start time later than now.
+T7 PASS available | Room A-101 is available 13:00–14:00.
+T8 PASS unchanged
+4 edge validation checks PASS
+
+T8 compared serialized fixed booking data before and after the seven calls and confirmed B1=10:00–11:00 and B2=14:00–15:00 remained unchanged.
+
+This is a direct Node harness, not a Vitest run, not an npm production build, and not a browser interaction test.

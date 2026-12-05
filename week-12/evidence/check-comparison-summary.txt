@@ -1,0 +1,22 @@
+Week 12 - code-based vs low-code: one contract, two builds
+
+PASS A1 — app source contains all six reason codes
+PASS A2 — app and lowcode are clean; app under 10 MB
+PASS A3 — lowcode README explains why there is no export
+FAIL E1 — no real evidence/baseline.png
+FAIL E2 — no real evidence/code-desktop.png or evidence/code-narrow.png
+FAIL E3 — no real evidence/lowcode-*.png
+PASS L1 — setup recorded
+PASS L2 — baseline version, booking data, expected behaviour and check attempt recorded
+PASS L3 — user story, SC1–SC6 and eight fields recorded
+PASS L4 — three code parts, commands, prompt, answer and file decisions recorded
+PASS L5 — builder selection, configuration status, limitations and simulated status recorded
+PASS L6 — T1–T8 recorded; code 8/8 PASS, low-code 0/8 PASS (NOT RUN)
+FAIL L7 — whole minutes for setup, implementation, debugging and testing were not measured
+PASS L8 — six security rows and own-build scope recorded
+PASS L9 — comparison matrix includes evidence and matching counts
+PASS L10 — exact comparison prompt, answer and four labelled claims recorded
+PASS L11 — code-based recommendation exceeds 40 words
+PASS L12 — reflection draft contains 80–150 words and names test cases
+
+SUMMARY pass=14 fail=4 error=0 (18 checks)
