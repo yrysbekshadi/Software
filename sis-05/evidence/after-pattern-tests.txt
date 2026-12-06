@@ -1,0 +1,29 @@
+test_121_minutes_is_rejected (test_booking.BookingTests.test_121_minutes_is_rejected) ... ok
+test_blocked_room_is_rejected (test_booking.BookingTests.test_blocked_room_is_rejected) ... ok
+test_booking_containing_existing_is_rejected (test_booking.BookingTests.test_booking_containing_existing_is_rejected) ... ok
+test_booking_inside_existing_is_rejected (test_booking.BookingTests.test_booking_inside_existing_is_rejected) ... ok
+test_empty_existing_list_allows_valid_request (test_booking.BookingTests.test_empty_existing_list_allows_valid_request) ... ok
+test_end_after_1440_is_rejected (test_booking.BookingTests.test_end_after_1440_is_rejected) ... ok
+test_end_at_1440_is_allowed (test_booking.BookingTests.test_end_at_1440_is_allowed) ... ok
+test_exactly_120_minutes_is_allowed (test_booking.BookingTests.test_exactly_120_minutes_is_allowed) ... ok
+test_identical_interval_is_rejected (test_booking.BookingTests.test_identical_interval_is_rejected) ... ok
+test_negative_start_is_rejected (test_booking.BookingTests.test_negative_start_is_rejected) ... ok
+test_non_integer_time_is_outside_contract_and_not_validated (test_booking.BookingTests.test_non_integer_time_is_outside_contract_and_not_validated) ... ok
+test_one_minute_booking_at_day_end_is_allowed (test_booking.BookingTests.test_one_minute_booking_at_day_end_is_allowed) ... ok
+test_overlap_from_left_is_rejected (test_booking.BookingTests.test_overlap_from_left_is_rejected) ... ok
+test_overlap_is_rejected (test_booking.BookingTests.test_overlap_is_rejected) ... ok
+test_rejected_request_does_not_modify_existing (test_booking.BookingTests.test_rejected_request_does_not_modify_existing) ... ok
+test_result_is_boolean (test_booking.BookingTests.test_result_is_boolean) ... ok
+test_reversed_interval_is_rejected (test_booking.BookingTests.test_reversed_interval_is_rejected) ... ok
+test_second_booking_is_checked (test_booking.BookingTests.test_second_booking_is_checked) ... ok
+test_start_one_minute_after_now_is_allowed (test_booking.BookingTests.test_start_one_minute_after_now_is_allowed) ... ok
+test_starting_at_now_is_rejected (test_booking.BookingTests.test_starting_at_now_is_rejected) ... ok
+test_touching_at_existing_end_is_allowed (test_booking.BookingTests.test_touching_at_existing_end_is_allowed) ... ok
+test_touching_at_existing_start_is_allowed (test_booking.BookingTests.test_touching_at_existing_start_is_allowed) ... ok
+test_unsorted_existing_list_is_not_modified (test_booking.BookingTests.test_unsorted_existing_list_is_not_modified) ... ok
+test_zero_length_is_rejected (test_booking.BookingTests.test_zero_length_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.001s
+
+OK

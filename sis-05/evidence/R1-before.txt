@@ -1,0 +1,15 @@
+test_R1_fractional_candidate_minute_is_rejected (test_booking.BookingTests.test_R1_fractional_candidate_minute_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_R1_fractional_candidate_minute_is_rejected (test_booking.BookingTests.test_R1_fractional_candidate_minute_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sis05_work/finalrepo/sis-05/project/test_booking.py", line 89, in test_R1_fractional_candidate_minute_is_rejected
+    self.assertIs(can_book(600.5, 660, 540, False, []), False)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

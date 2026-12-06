@@ -1,0 +1,11 @@
+--- a/project/booking.py
++++ b/project/booking.py
+@@ -1,6 +1,7 @@
+ def can_book(start, end, now, blocked, existing):
+     """Return whether the booking request is allowed."""
+-    if any(not isinstance(value, int) for value in (start, end, now)) or not (
++    # Times must be integer minutes; bool is excluded by the exact type check.
++    if any(type(value) is not int for value in (start, end, now)) or not (
+         0 <= start < end <= 1440
+     ):
+         return False
