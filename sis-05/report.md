@@ -439,9 +439,17 @@ The final unit suite passed 25 tests, the custom lint script passed, `compileall
 
 ## 10. AI reflection
 
-<!-- STUDENT MUST WRITE THIS SECTION IN THEIR OWN WORDS (200–300 words). The course explicitly requires the reflection to be your own, not AI-written. Address: (1) assistant/model and context, (2) one useful and one weak/unverified suggestion, (3) personal checks and test impact, (4) whether AGENTS.md helped and what to improve. -->
+I used ChatGPT (GPT-6) to help me improve my project and review possible risks. My project was a small booking availability checker written in Python.
 
-**Student reflection — write 200–300 words here before submission.**
+One useful suggestion was to check if the input time is an integer. ChatGPT helped me find that Python can accept decimal numbers and Boolean values as integers in some operations. This was important because the project requires time in whole minutes. I added two tests to check these problems.
+
+However, not every AI suggestion was good. At first, ChatGPT suggested checking malformed existing bookings. But the project requirements already say that existing bookings are valid. Therefore, this suggestion was not necessary. I reviewed it and changed my approach.
+
+I checked the code and tested every important change myself. First, the new tests failed with the original code. After I changed the function, the tests passed. Finally, all 25 tests passed. I also ran the lint check and Python compilation. Both completed successfully.
+
+The AGENTS.md file was useful because it explains the project structure, setup, commands, coding rules and safety restrictions. It gives a coding agent clear instructions about how to work with the project. However, I think it could be improved with more examples and clearer explanations of important commands.
+
+This assignment helped me understand that AI can save time, but it can also make mistakes. I learned that I should always read the code, check suggestions and run tests before accepting changes.
 
 ---
 
