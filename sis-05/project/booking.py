@@ -1,7 +1,7 @@
 def can_book(start, end, now, blocked, existing):
     """Return whether the booking request is allowed."""
-    # R1: reject fractional minutes; bool handling is added in R2.
-    if any(not isinstance(value, int) for value in (start, end, now)):
+    # R1/R2: require exact integer minutes; bool is not a valid time value.
+    if any(type(value) is not int for value in (start, end, now)):
         return False
     if not (0 <= start < end <= 1440):
         return False

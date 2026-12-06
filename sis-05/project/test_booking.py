@@ -89,5 +89,9 @@ class BookingTests(unittest.TestCase):
         self.assertIs(can_book(600.5, 660, 540, False, []), False)
 
 
+    def test_R2_boolean_candidate_minute_is_rejected(self):
+        self.assertIs(can_book(True, 60, 0, False, []), False)
+
+
 if __name__ == "__main__":
     unittest.main()
