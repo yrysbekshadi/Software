@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
-**Name:** [STUDENT TO COMPLETE]  
-**Group:** [STUDENT TO COMPLETE]  
+**Name:** Shadi Yrysbek  
+**Group:** Individual  
 **Date:** 2026-12-06
 
 ## 1. Setup and the project
@@ -14,7 +14,7 @@
 | Baseline commit — the project brought in unchanged (§3 of the README) | `8c8138dc4206df9801d3269ae20ba2e09e0cdc91` (GitHub baseline commit; first commit on `sis-05`) |
 | Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | GPT-6 |
-| Where the assistant ran the commands | Temporary Linux verification workspace, Python 3.13.5. The student must reproduce the commands in the local repository clone before pushing. |
+| Where the assistant ran the commands | Temporary Linux verification workspace, Python 3.13.5. The student later reproduced the final 25-test, lint, compileall, SIS checker, and submission-validator runs in the local Windows PowerShell clone before pushing. |
 
 ---
 
@@ -182,7 +182,7 @@ OK
 
 ### 5.1 The review
 
-The risk-review phase used read-only source retrieval from the Week 05 branch and inspection of the two original Python files. I used only read/fetch operations during that phase and made no repository changes until after the risk review was complete. The review did not claim test execution; each candidate was checked separately with source inspection or a direct reproduction. The assistant had GitHub write capability for later assignment steps, so this is a disclosure of the actions taken during the review phase, not a claim that write capability was unavailable. A local `git status` check in the student's clone remains to be performed.
+The risk-review phase used read-only source retrieval from the Week 05 branch and inspection of the two original Python files. I used only read/fetch operations during that phase and made no repository changes until after the risk review was complete. The review did not claim test execution; each candidate was checked separately with source inspection or a direct reproduction. The assistant had GitHub write capability for later assignment steps, so this is a disclosure of the actions taken during the review phase, not a claim that write capability was unavailable. The student later ran `git status --short sis-05`; it returned no remaining SIS 05 changes after the final local commit.
 
 Review instruction applied in this conversation (written to operationalize Task 4; not a separate student-authored chat prompt):
 
@@ -275,7 +275,7 @@ Level 1 is 4/4 yes (100%). Level 2 is 3/3 yes (100%). Level 3 is 1/4 yes (25%), 
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-The AI-assisted R1 patch adds an `isinstance(value, int)` guard for `start`, `end`, and `now` before range comparisons. It rejects fractional values while preserving integer inputs. The patch does not round or convert strings because that would hide invalid input and change the contract. Python booleans are handled separately in R2 because `isinstance(True, int)` is true. The student must inspect and approve this diff in the local clone before committing it.
+The AI-assisted R1 patch adds an `isinstance(value, int)` guard for `start`, `end`, and `now` before range comparisons. It rejects fractional values while preserving integer inputs. The patch does not round or convert strings because that would hide invalid input and change the contract. Python booleans are handled separately in R2 because `isinstance(True, int)` is true. The student reproduced this regression locally: it failed against the unchanged baseline, passed after the R1 integer guard, and was committed in `ed82ad7`.
 
 The test that fails before the fix (or why a test is not feasible):
 
@@ -313,7 +313,7 @@ The diff (`git diff`):
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-The AI-assisted R2 patch tightens the integer guard from `isinstance(value, int)` to the exact type check `type(value) is int`. This matters because `isinstance(True, int)` is `True` in Python even though `True` is not a meaningful time in minutes. The broader proposal to validate or rewrite existing booking records was rejected because the stated contract guarantees those tuples are already valid; that would expand scope without evidence of a valid-input defect. The student must inspect and approve this diff in the local clone before committing it.
+The AI-assisted R2 patch tightens the integer guard from `isinstance(value, int)` to the exact type check `type(value) is int`. This matters because `isinstance(True, int)` is `True` in Python even though `True` is not a meaningful time in minutes. The broader proposal to validate or rewrite existing booking records was rejected because the stated contract guarantees those tuples are already valid; that would expand scope without evidence of a valid-input defect. The student reproduced this regression locally: it failed with the broader `isinstance` check, passed after the exact-type guard, and was committed in `955a715`.
 
 The test that fails before the fix (or why a test is not feasible):
 
@@ -489,14 +489,10 @@ The exchanges below are from the current ChatGPT conversation on 2026-12-06. The
 | Exact model | GPT-6 |
 | Prompt (exact) | `давай сделаем ты все делай а что ты не можешь делать я буду` |
 | Output I used | The assistant fetched the original Week 05 code, verified the 24-test baseline, reproduced `can_book(600.5, 660, 540, False, []) == True` and `can_book(True, 60, 0, False, []) == True`, then created the `sis-05` branch and unchanged baseline commit. |
-| Problems I found in it | A prior report draft had a mismatch between the R2 finding and the contract. It also contained placeholder student metadata and an intentionally blank reflection. |
-| Changes I made | Kept the student's personal fields and reflection as explicit student-owned fields; changed the two mitigations to non-integer and Boolean-time checks; recorded the actual baseline commit SHA. |
-| How I verified it | The branch points to baseline commit `8c8138dc4206df9801d3269ae20ba2e09e0cdc91`; the final local assistant-side test run passed 25 tests, lint passed, and compileall exited 0. The student must still reproduce these in their clone. |
+| Problems I found in it | A prior report draft had a mismatch between the R2 finding and the contract. It also contained placeholder student metadata and an intentionally blank reflection. The student later filled the metadata; ChatGPT drafted a simple-English reflection at the student's request. |
+| Changes I made | Filled the submission metadata; disclosed that ChatGPT drafted the reflection, which the student must revise in their own words; changed the two mitigations to non-integer and Boolean-time checks; recorded the actual baseline commit SHA. |
+| How I verified it | The branch points to baseline commit `8c8138dc4206df9801d3269ae20ba2e09e0cdc91`; the final local assistant-side test run passed 25 tests, lint passed, and compileall exited 0. The student later reproduced the final suite, lint, compileall, SIS checker (23/23), and submission validator (14/14) in the local Windows PowerShell clone before pushing. |
 
-### 11.4 Checks I am keeping as FAIL or ERROR
+### 11.4 Final checker status
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
-| Check | Why it stays |
-| --- | --- |
-| L14 | The reflection must be written by the student in their own words (200–300 words). It is intentionally left blank here. |
+The final local run on 2026-12-06 returned 23 PASS, 0 FAIL, and 0 ERROR from `check_sis.py`. The submission validator returned 14 PASS, 0 FAIL, and 0 ERROR. Therefore, no checker failures remain and `known_fails` is an empty list. These scripts validate structure and consistency; they do not replace the instructor's assessment of the risk analysis or the student's reflection.
