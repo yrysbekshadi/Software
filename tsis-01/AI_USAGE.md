@@ -6,7 +6,7 @@ This is the disclosure for work completed so far. It must be updated whenever an
 
 | Tool / platform | Exact model | Used for | Files affected |
 | --- | --- | --- | --- |
-| ChatGPT | GPT-6 | Interpreting the supplied TSIS brief and README; preparing a clearly marked CP1 requirements/privacy working draft; checking the official checker output; preparing the GitHub CP1 branch and pull request | `tsis-01/report.md` |
+| ChatGPT | GPT-6 | Interpreting the supplied TSIS brief and README; preparing a clearly marked CP1 requirements/privacy working draft; checking the official checker output; preparing the GitHub CP1 branch and pull request | `tsis-01/report.md`, `AI_USAGE.md`, `ai-evidence.md`, `submission.yml`, and the four `.gitkeep` placeholders |
 
 No website code, translation, design asset, test result, deployment or agentic code review has been generated or verified at this checkpoint.
 
