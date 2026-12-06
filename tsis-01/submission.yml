@@ -25,15 +25,15 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 7
   acceptance_criteria: 7
-  tests:
-  tests_passed:
+  tests: 0
+  tests_passed: 0
   exchanges: 0
 
 checker:
   pass: 3
   fail: 15
   error: 8
-  commit: 260821c
+  commit:
   known_fails: [A1, D1, D2, E1, E2, L1, L4, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, W1, W2, W3, W4, W5, W6]
 
 review_findings: []
