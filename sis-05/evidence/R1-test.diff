@@ -1,0 +1,14 @@
+--- a/project/test_booking.py
++++ b/project/test_booking.py
+@@ -85,9 +85,8 @@
+     def test_one_minute_booking_at_day_end_is_allowed(self):
+         self.assertIs(can_book(1439, 1440, 1438, False, []), True)
+ 
+-    # The contract leaves non-integer times open; Python does not explicitly reject them.
+-    def test_non_integer_time_is_outside_contract_and_not_validated(self):
+-        self.assertIs(can_book(600.5, 660, 540, False, []), True)
++    def test_R1_fractional_candidate_minute_is_rejected(self):
++        self.assertIs(can_book(600.5, 660, 540, False, []), False)
+ 
+ 
+ if __name__ == "__main__":

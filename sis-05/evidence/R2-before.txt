@@ -1,0 +1,15 @@
+test_R2_boolean_candidate_minute_is_rejected (test_booking.BookingTests.test_R2_boolean_candidate_minute_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_R2_boolean_candidate_minute_is_rejected (test_booking.BookingTests.test_R2_boolean_candidate_minute_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sis05_work/finalrepo/sis-05/project/test_booking.py", line 93, in test_R2_boolean_candidate_minute_is_rejected
+    self.assertIs(can_book(True, 60, 0, False, []), False)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
