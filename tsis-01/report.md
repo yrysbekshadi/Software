@@ -106,7 +106,7 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-06 | PENDING — update after the first CP1 commit | Asked for help starting TSIS #01 and confirmed this repository | Added a proposed requirements baseline, FR/NFR, user stories, Given/When/Then criteria, two-iteration backlog and initial content/privacy inventory. Author review and rewrite remain required. |
+| CP1 Requirements | 2026-12-06 | 491171f29591aace35a2ebdcbe347c2606366748 | Asked for help starting TSIS #01 and confirmed this repository | Added a proposed requirements baseline, FR/NFR, user stories, Given/When/Then criteria, two-iteration backlog and initial content/privacy inventory. Author review and rewrite remain required. |
 | CP2 Design | not started | not started | — | Not completed. |
 | CP3 Prototype | not started | not started | — | Not completed. |
 | CP4 Quality | not started | not started | — | Not completed. |
