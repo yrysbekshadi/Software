@@ -27,9 +27,9 @@
 
 | | |
 | --- | --- |
-| Target audience | Visitors interested in the author's development work: classmates, instructors, internship recruiters and potential project collaborators. |
-| User goals | Understand the author's professional interests; review selected skills and real projects; find an author-approved public contact route; use the website in Kazakh, Russian or English. |
-| Scope | A responsive personal portfolio with an introduction, short biography, approved education details, skills, selected real projects, optional interests, a safe contact link and a short privacy note. Essential content will be available in all three required languages. |
+| Target audience | Visitors who want to learn about the author's background, education, programming interests, activities, work experience, projects and future goals. |
+| User goals | Understand who the author is; learn about education, interests, competitions, work experience, skills, projects and future goals; find a public contact route; use the website in Kazakh, Russian or English. |
+| Scope | A responsive personal website with an introduction, biography, education history, programming activities, work experience, skills, real projects, personal interests, academic and career goals, a safe contact link and a privacy note. Essential content will be available in all three required languages. |
 | Constraints | Use free tools, free tokens, free InfinityFree hosting and a free subdomain; support desktop and mobile; keep released source in `tsis-01/site/`; keep the site below 25 MB; never expose prohibited personal data or credentials; create an original design rather than copying another student's site. |
 | Risks | Oversharing; AI-generated false claims; mistranslations; assets with unclear licences; account or credential exposure; hosting or time constraints. |
 | Exclusions | Student ID, home address, phone number, grades, private documents and credentials; other people's details or photos without permission; authentication, database, analytics or a data-collecting form unless a real need and secure implementation are established. |
@@ -41,7 +41,7 @@ At least 8 functional requirements:
 | ID | Functional requirement |
 | --- | --- |
 | FR-01 | The home page shall present the author's approved display name, a concise study or professional focus, and a short introduction. |
-| FR-02 | The site shall provide navigation to the main portfolio sections: About, Education, Skills, Projects and Contact. |
+| FR-02 | The site shall provide navigation to the main personal-website sections: About, Education, Activities, Skills, Projects, Interests, Goals and Contact. |
 | FR-03 | The site shall provide Kazakh, Russian and English language options. |
 | FR-04 | Selecting another language shall keep the visitor on the same page or equivalent section whenever possible. |
 | FR-05 | The About and Education sections shall show only author-confirmed information approved for public display. |
@@ -121,9 +121,9 @@ The source contains three locale dictionaries. The author supplied the school, c
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Introduction and About text | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted draft; owner/approver: author | Must be reviewed and approved by author before launch |
-| Education and study focus | implemented; facts need author confirmation | implemented; facts need author confirmation | implemented; facts need author confirmation | General learning-path text; owner: author | No institution, award or credential is claimed in the current page |
-| Skills list | common technology names; author review pending | same technology names; author review pending | same technology names; author review pending | Drafted from the technologies used in coursework; owner: author | Include only tools the author can explain and demonstrate |
-| Project descriptions and links | translated descriptions; title names retained | translated descriptions; title names retained | translated descriptions; title names retained | Candidate repositories: yrysbekshadi/Software (branches sis-04 and sis-05) and Erna006/Data-Mining (part3); owner/contribution must be confirmed by author | Coursework/team-work disclaimer included; confirm permission and describe the author's contribution accurately |
+| Education and study focus | implemented; author supplied details | implemented; author supplied details | implemented; author supplied details | KBTU programme 6B06102; Gymnasium School No. 188 in Almaty; owner: author | Public education details; no student ID, grades or private documents |
+| Skills list | implemented; author review pending | implemented; author review pending | implemented; author review pending | Author-confirmed list includes C++, Java, Python, HTML, CSS, JavaScript, SQL, Git and GitHub | Keep Git/GitHub distinct; describe only skills the author can explain and demonstrate |
+| Project descriptions and links | translated descriptions; title names retained | translated descriptions; title names retained | translated descriptions; title names retained | Projects include Restaurant-serve-system (`github.com/yrysbekshadi/Restaurant-serve-system`), Smart Campus Room Availability Checker, Booking Availability Checker and Airline Passenger Satisfaction | Confirm that descriptions and personal contribution are accurate before publication |
 | Process / work approach | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted general process text; owner: author | Original text, not a claim about a specific employer |
 | Contact link | language-independent GitHub link | same | same | Candidate public profile github.com/yrysbekshadi; owner: author | Confirm the profile is author-controlled and approved for public use |
 | Local message-draft helper | labels and validation translated | labels and validation translated | labels and validation translated | Original form and JavaScript in site/ | No server submission or visitor-data collection; text exists locally in the browser |
@@ -413,3 +413,10 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 The author clarified that the website is a personal website, not only a developer portfolio. The content plan now includes current KBTU studies, previous education at Gymnasium School No. 188 in Almaty, programming activities (ICPC course and contest, KBTUOPEN and NUOPEN), work experience at Cedar Point in the United States, technology skills, personal interests (gaming, manhwa and anime), and future goals in Data Science / Machine Learning. The short-term academic goal is to complete the current semester with more than 70 points in each subject and qualify for a scholarship.
 
 The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
+
+
+### Additional author-confirmed details — 2026-12-07
+
+The author supplied the official programme wording shown in the uploaded programme images: **6B06102 — Есептеу техникасы және бағдарламалық қамтамасыз ету** in Kazakh and **6B06102 — Вычислительная техника и программное обеспечение (ВТиПО)** in Russian. The English website uses a translation of that title, not a separate official English title.
+
+The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
