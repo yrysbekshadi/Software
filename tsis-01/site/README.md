@@ -1,6 +1,6 @@
-# Personal Portfolio Website
+# Personal Website
 
-A single-page personal portfolio in Kazakh, Russian and English. It uses semantic HTML, responsive CSS and vanilla JavaScript. No build step, framework, package manager, analytics, backend or external runtime library is required.
+A single-page personal website in Kazakh, Russian and English, presenting education, programming activities, work experience, skills, projects, interests and goals. It uses semantic HTML, responsive CSS and vanilla JavaScript. No build step, framework, package manager, analytics, backend or external runtime library is required.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Upload the **contents** of this folder to the document root of the free Infinity
 
 ## Structure
 
-- `index.html` — semantic content, six sections and accessible controls.
+- `index.html` — semantic content, personal profile sections and accessible controls.
 - `styles.css` — original responsive layout and CSS-only graphics.
 - `js/locales.js` — visitor-facing text in `kk`, `ru` and `en`.
 - `js/app.js` — language switching, mobile navigation and local-only message draft.
@@ -34,7 +34,7 @@ No external images, icons, fonts, templates, frameworks or runtime libraries are
 
 ## Acceptance criteria
 
-- All primary sections are reachable with the navigation.
+- About, education, activities, skills, projects, interests, goals and contact sections are reachable with the navigation.
 - Language switching updates text, document language, title and description without changing the current section.
 - Mobile navigation is keyboard operable and reports expanded state.
 - The message-draft helper validates input, reports errors and creates local text only.
