@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="Yrysbek — software development portfolio.">
+  <title>Yrysbek — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/locales.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="header">
+  <a class="brand" href="#home" aria-label="Yrysbek home"><span class="mark">y.</span><span>SOFTWARE / PORTFOLIO</span></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+  <nav id="nav" aria-label="Primary navigation">
+    <a href="#about" data-i18n="navAbout">About</a><a href="#education" data-i18n="navEducation">Education</a>
+    <a href="#skills" data-i18n="navSkills">Skills</a><a href="#projects" data-i18n="navProjects">Projects</a><a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <div class="languages" aria-label="Language">
+    <button type="button" data-lang="kk" aria-pressed="true">KZ</button>
+    <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main id="main">
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><i></i><span data-i18n="eyebrow">SOFTWARE DEVELOPMENT STUDENT</span></p>
+      <h1><span data-i18n="heroOne">I build with</span> <em data-i18n="heroTwo">curiosity</em><br><span data-i18n="heroThree">and learn by doing.</span></h1>
+      <p class="intro" data-i18n="intro">A portfolio of coursework, experiments and small steps towards better software.</p>
+      <div class="actions"><a class="button primary" href="#projects" data-i18n="viewProjects">Explore projects ↗</a><a class="text-link" href="#about" data-i18n="moreAbout">More about me ↓</a></div>
+      <div class="hero-foot"><span data-i18n="focus">CURRENT FOCUS · SOFTWARE</span><span>ALMATY / 2026</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="core"><b>Y</b><small>DEV<br>MODE</small></div><span class="art-label top">&lt; build / &gt;</span><span class="art-label bottom">curiosity.exe</span><span class="cross c1">+</span><span class="cross c2">+</span></div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="section-head"><span class="index">01 / PROFILE</span><h2 data-i18n="aboutTitle">A little about me</h2></div>
+    <div class="about-grid"><p class="lead" data-i18n="aboutLead">I am learning to turn ideas into clear, useful and reliable digital products.</p><div class="about-body"><p data-i18n="aboutBody">My interests include software development, web technologies, databases and problem solving. I learn by building small projects, testing ideas and improving them step by step.</p><div class="facts"><div><small data-i18n="factFocus">CURRENT FOCUS</small><strong>Software development</strong></div><div><small data-i18n="factMindset">WORKING MINDSET</small><strong data-i18n="factMindsetValue">Learn · Build · Verify</strong></div></div></div></div>
+  </section>
+
+  <section id="education" class="section education">
+    <div class="section-head"><span class="index">02 / LEARNING</span><h2 data-i18n="educationTitle">Education</h2></div>
+    <div class="education-card"><span class="card-no">01</span><div><p class="eyebrow" data-i18n="educationKicker">CURRENT LEARNING PATH</p><h3 data-i18n="educationHeading">Software development</h3><p data-i18n="educationBody">Coursework and independent practice in programming, web technologies, databases and software engineering fundamentals.</p></div><span class="year">2026</span></div>
+  </section>
+
+  <section id="skills" class="section skills">
+    <div class="section-head"><span class="index">03 / TOOLKIT</span><h2 data-i18n="skillsTitle">Tools I work with</h2></div>
+    <p class="section-note" data-i18n="skillsNote">These are technologies I use in coursework and continue to develop through practice.</p>
+    <div class="skill-grid">
+      <article><small data-i18n="skillWeb">WEB</small><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+      <article><small data-i18n="skillCode">PROGRAMMING</small><div class="chips"><span>Java</span><span>Python</span></div></article>
+      <article><small data-i18n="skillData">DATA &amp; TOOLS</small><div class="chips"><span>SQL</span><span>Git</span></div></article>
+    </div>
+  </section>
+
+  <section id="projects" class="section projects">
+    <div class="section-head"><span class="index">04 / WORK</span><h2 data-i18n="projectsTitle">Selected projects</h2></div>
+    <p class="section-note" data-i18n="projectsAside">Coursework and team projects built while learning.</p>
+    <div class="project-grid">
+      <article class="project"><div class="project-art campus" aria-hidden="true"><span></span><span></span><span></span><span></span><b>ROOM / 01</b></div><div class="project-meta"><span>01</span><small data-i18n="projectTypeWeb">WEB APPLICATION</small></div><h3>Smart Campus Room Availability Checker</h3><p data-i18n="projectCampus">A coursework project exploring a campus room catalogue, filtering and room availability checks.</p><div class="tags"><span>JavaScript</span><span>HTML / CSS</span><span>Testing</span></div><a href="https://github.com/yrysbekshadi/Software" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="source">View repository ↗</a></article>
+      <article class="project"><div class="project-art booking" aria-hidden="true"><div class="calendar"><b>12</b><span>09:30</span><span>10:00</span><i>10:30</i></div></div><div class="project-meta"><span>02</span><small data-i18n="projectTypePython">PYTHON / VALIDATION</small></div><h3>Booking Availability Checker</h3><p data-i18n="projectBooking">A Python coursework project focused on time-slot availability and strict input validation.</p><div class="tags"><span>Python</span><span>Validation</span><span>Tests</span></div><a href="https://github.com/yrysbekshadi/Software" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="source">View repository ↗</a></article>
+      <article class="project"><div class="project-art data-art" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><div class="project-meta"><span>03</span><small data-i18n="projectTypeData">DATA ANALYSIS</small></div><h3>Airline Passenger Satisfaction</h3><p data-i18n="projectData">A team coursework project involving data exploration, visualisation and analysis of factors linked to passenger satisfaction.</p><div class="tags"><span>Python</span><span>Data Mining</span><span>Visualisation</span></div><a href="https://github.com/Erna006/Data-Mining" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="source">View repository ↗</a></article>
+    </div>
+    <p class="disclaimer" data-i18n="projectDisclaimer">These are coursework and team projects. Repository links and the description of my contribution should be checked before public launch.</p>
+  </section>
+
+  <section class="section process">
+    <div class="section-head"><span class="index">05 / PROCESS</span><h2 data-i18n="processTitle">How I approach work</h2></div>
+    <div class="process-grid">
+      <article><span>01</span><h3 data-i18n="processOneTitle">Understand</h3><p data-i18n="processOne">Define the problem, the user and the key requirements.</p></article>
+      <article><span>02</span><h3 data-i18n="processTwoTitle">Design</h3><p data-i18n="processTwo">Plan the structure, interface and solution logic.</p></article>
+      <article><span>03</span><h3 data-i18n="processThreeTitle">Build</h3><p data-i18n="processThree">Write code that is simple, readable and maintainable.</p></article>
+      <article><span>04</span><h3 data-i18n="processFourTitle">Verify</h3><p data-i18n="processFour">Test behaviour, find defects and improve from feedback.</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="contact-copy"><span class="index">06 / CONTACT</span><h2 data-i18n="contactTitle">Let's build something together.</h2><p data-i18n="contactBody">Open to conversations about coursework, web applications and software development.</p><a class="button light" href="https://github.com/yrysbekshadi" target="_blank" rel="noopener noreferrer" data-i18n="contactButton">Connect on GitHub ↗</a></div>
+    <div class="brief"><p class="eyebrow" data-i18n="briefKicker">MESSAGE DRAFT</p><h3 data-i18n="briefTitle">Shape your idea</h3><p class="brief-note" data-i18n="briefNote">This tool creates text in your browser only. Nothing is sent to a server.</p>
+      <form id="briefForm" novalidate>
+        <label for="topic" data-i18n="briefTopic">Topic</label><select id="topic" required><option value="" data-i18n="chooseTopic">Choose a topic</option><option value="Web application" data-i18n="optionWeb">Web application</option><option value="Coursework project" data-i18n="optionCourse">Coursework project</option><option value="Collaboration" data-i18n="optionCollab">Collaboration</option></select>
+        <label for="details" data-i18n="details">A short description</label><textarea id="details" rows="3" minlength="12" maxlength="500" required data-placeholder="detailsPlaceholder" placeholder="Describe your idea in one or two sentences..."></textarea>
+        <p id="formError" class="form-error" role="alert" aria-live="polite"></p><button class="button primary" type="submit" data-i18n="createDraft">Create draft ↗</button>
+      </form>
+      <div id="draftResult" class="draft-result" hidden><p data-i18n="draftReady">Your draft is ready. Copy it and send it through GitHub.</p><pre id="draftText"></pre><button id="copyDraft" type="button" class="copy" data-i18n="copy">Copy message</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-top"><a class="brand" href="#home"><span class="mark">y.</span><span>SOFTWARE / PORTFOLIO</span></a><p data-i18n="footerTagline">Real problems. Thoughtful code. Constant growth.</p><a href="#home" data-i18n="backTop">Back to top ↑</a></div><div class="footer-bottom"><span>© 2026 Yrysbek</span><span data-i18n="privacyNote">Privacy: no phone number, home address, student ID, grades or visitor data are published or collected.</span><span>HTML / CSS / JavaScript</span></div></footer>
+</body>
+</html>
