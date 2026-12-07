@@ -1,7 +1,7 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:** To be completed by the author
-**Group:** To be completed by the author
+**Name:** Shadi Yrysbek
+**Group:** Individual
 **Date:** 2026-12-07
 
 > **CP1 working draft.** Sections 2–3 are an AI-assisted starting point based on the assignment README. The author must check every assumption, make the privacy choices personally, and rewrite the requirements and decisions in their own words before treating CP1 as final. Personal facts listed below were supplied by the author in chat; project contributions and translations still require final review.
@@ -420,7 +420,7 @@ The latest author-reported official checker run on commit `55b0b28` reported `pa
 The latest author-reported validator run on the same commit reported `pass=7 fail=7 error=0`. The result prompted the following metadata handling:
 
 - **D2:** the author supplied the name “Shadi Yrysbek”; the KBTU group name is still needed.
-- **D3:** left blank for privacy. The official README explicitly says never to publish a student ID, but the validator requires a full ID matching `00X000000`. The author only supplied the final four digits, `1125`; that fragment would neither satisfy the validator's format nor resolve the privacy conflict. Do not publish the full ID or its suffix in the public repository without the instructor's explicit, safe submission method.
+- **D3:** left blank for privacy. The official README explicitly says never to publish a student ID, but the validator requires a full ID matching `00X000000`. The author is unsure of the full identifier; no full or partial ID is included in the public repository. Ask the instructor for a private submission route or a safe alternative to the conflicting validator requirement.
 - **D7 / L14:** CP5 is not complete: no InfinityFree HTTPS URL, final launch commit, release tag, launch date or deployed-site checks exist yet.
 - **E1 / E2:** no real desktop/mobile launch screenshots or three language screenshots yet.
 - **A1:** six complete AI-evidence exchanges have not yet been recorded. Only authentic prompts, complete responses and the author's own evaluations may be submitted; no exchanges are fabricated.
