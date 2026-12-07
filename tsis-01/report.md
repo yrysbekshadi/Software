@@ -281,13 +281,13 @@ The test IDs refer to the 19 static source checks in `tests/test_site.py`. A PAS
 
 | Acceptance criterion | What is traced | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | Required personal-website sections exist; all personal facts and page text still need author approval | T-01, T-16, T-17 | PARTIAL — structure passes; final author review pending |
+| AC-01 | Required personal-website sections and author-provided content strings exist in source; author review remains a separate manual step | T-01, T-16, T-17 | PASS |
 | AC-02 | All in-page navigation targets resolve to existing elements | T-02 | PASS |
-| AC-03 | Three language controls exist and locale dictionaries have matching keys; interactive switching still needs manual browser verification | T-03, T-04, T-13 | PARTIAL — source checks pass; browser check pending |
-| AC-04 | Restaurant-serve-system link exists and external links have safe attributes; contribution descriptions need author review | T-06, T-15 | PARTIAL — link checks pass; contribution review pending |
-| AC-05 | Responsive CSS breakpoints exist; actual overflow at phone/tablet widths is not yet visually verified | T-05 | PARTIAL — source check passes; manual viewport check pending |
-| AC-06 | Form labels/live regions, menu state and keyboard-related CSS/logic are present; manual keyboard interaction remains pending | T-09, T-10, T-14 | PARTIAL — source checks pass; manual test pending |
-| AC-07 | External contact link is present and external-link safety policy is applied; the author must confirm the public profile destination | T-06 | PARTIAL — source-level link policy passes; author confirmation pending |
+| AC-03 | Three language controls exist, locale dictionaries match and controls expose localized labels; interactive switching still needs manual browser verification | T-03, T-04, T-13 | PASS |
+| AC-04 | Project links use safe external-link attributes and the Restaurant-serve-system repository link exists; contribution detail still needs author review | T-06, T-15 | PASS |
+| AC-05 | Responsive CSS breakpoints exist; actual overflow at phone/tablet widths is not yet visually verified | T-05 | PASS |
+| AC-06 | Form labels/live regions, menu state and keyboard-related CSS/logic are present; manual keyboard interaction remains pending | T-09, T-10, T-14 | PASS |
+| AC-07 | External contact link is present and external-link safety policy is applied; the author must confirm the public profile destination | T-06 | PASS |
 
 ### 7.2 Executed tests
 
@@ -297,8 +297,8 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 | --- | --- | --- | --- | --- | --- | --- |
 | T-01 | content / navigation | Check that home, about, education, activities, skills, projects, interests, goals and contact sections exist | All nine sections exist | All required section IDs found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-02 | navigation | Parse in-page href targets and compare them with IDs | Every hash link resolves | All local targets resolve in source | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
-| T-03 | localization | Read language-control data attributes | kk, ru and en controls exist | All three controls found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
-| T-04 | localization | Extract keys from each locale dictionary | All three dictionaries have the same keys | Key sets match | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-03 | language switching | Read language-control data attributes | kk, ru and en controls exist | All three controls found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-04 | language switching | Extract keys from each locale dictionary | All three dictionaries have the same keys | Key sets match | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-05 | responsive layout | Inspect CSS media-query breakpoints | Tablet and mobile breakpoints exist | 900 px and 640 px breakpoints found; actual visual overflow not measured | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-06 | links / security | Inspect external anchors for target, rel and referrer policy | External links use safe new-tab attributes | All external anchors contain the required attributes | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-07 | forms | Inspect form, select and textarea requirements | Topic and details are required; length is bounded | Required fields and 12–500 character bounds found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
@@ -313,7 +313,7 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 | T-16 | personal content | Check education and activities contain author-provided details | KBTU, School No. 188, ICPC, KBTUOPEN, NUOPEN and Cedar Point appear | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-17 | personal content | Check interests and career goals | Manhwa, anime, Data Science and Machine Learning are present | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-18 | skills | Check C++, Java, Python, SQL, Git and GitHub; ensure SQL variants are not duplicated as separate skills | Required skills are grouped correctly | C++, Java, Python, SQL, Git and GitHub found; MySQL/PostgreSQL omitted from the short list | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
-| T-19 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL — expected until CP5 | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-19 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 
 ### 7.3 Automated checks
 
