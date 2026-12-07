@@ -277,57 +277,59 @@ The later three-language implementation is in the main `site/` folder; its initi
 
 ### 7.1 Traceability
 
-The test IDs refer to the static source checks in `tests/test_site.py`. A PASS here means the listed source-level assertion passed; it does not prove browser behaviour or a deployed-site check.
+The test IDs refer to the 19 static source checks in `tests/test_site.py`. A PASS means that the source-level assertion passed; it does not prove actual browser behaviour or a deployed-site check.
 
 | Acceptance criterion | What is traced | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | Home and required section structure exists; the author-approved identity text still needs human approval | T-01 | FAIL |
-| AC-02 | Every section navigation hash points to an existing element | T-02 | PASS |
-| AC-03 | Three language controls exist and locale dictionaries have matching keys; interactive switching still needs manual browser verification | T-03, T-04 | PASS |
-| AC-04 | Project links have safe new-tab attributes; repository destination and author contribution still need review | T-06 | FAIL |
-| AC-05 | Responsive breakpoints exist in CSS; actual overflow at phone/tablet widths is not yet visually verified | T-05 | FAIL |
-| AC-06 | Form labels/live regions and menu state are present in the source; keyboard interaction still needs manual verification | T-09, T-10, T-14 | PASS |
-| AC-07 | Contact link exists in the page and external link policy is present; author must confirm the destination before publication | T-06 | FAIL |
+| AC-01 | Required personal-website sections exist; all personal facts and page text still need author approval | T-01, T-16, T-17 | PARTIAL — structure passes; final author review pending |
+| AC-02 | All in-page navigation targets resolve to existing elements | T-02 | PASS |
+| AC-03 | Three language controls exist and locale dictionaries have matching keys; interactive switching still needs manual browser verification | T-03, T-04, T-13 | PARTIAL — source checks pass; browser check pending |
+| AC-04 | Restaurant-serve-system link exists and external links have safe attributes; contribution descriptions need author review | T-06, T-15 | PARTIAL — link checks pass; contribution review pending |
+| AC-05 | Responsive CSS breakpoints exist; actual overflow at phone/tablet widths is not yet visually verified | T-05 | PARTIAL — source check passes; manual viewport check pending |
+| AC-06 | Form labels/live regions, menu state and keyboard-related CSS/logic are present; manual keyboard interaction remains pending | T-09, T-10, T-14 | PARTIAL — source checks pass; manual test pending |
+| AC-07 | External contact link is present and external-link safety policy is applied; the author must confirm the public profile destination | T-06 | PARTIAL — source-level link policy passes; author confirmation pending |
 
 ### 7.2 Executed tests
 
-The following 17 static tests ran in GitHub Actions on the branch. They inspect source files; they are not manual browser sessions.
+The following 19 static tests ran in GitHub Actions on the branch. They inspect source files; they are not manual browser sessions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | navigation | Parse HTML section IDs and require home, about, education, skills, projects and contact | All six IDs exist | All six IDs found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-02 | navigation | Parse in-page href targets and compare them with IDs | Every hash link resolves | All local targets resolve in source | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-03 | language switching | Read the language-control data attributes | kk, ru and en controls exist | All three controls found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-04 | language switching | Extract keys from each locale dictionary | All three locale dictionaries have the same keys | Key sets match | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-05 | responsive layout | Inspect CSS media-query breakpoints | Tablet and mobile breakpoints exist | 900 px and 640 px breakpoints found; actual visual overflow not measured | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-06 | links | Inspect all external anchors for target and rel attributes | External links use safe new-tab attributes | All external anchors use target blank and noopener/noreferrer | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-07 | forms | Inspect form, select and textarea requirements | Topic and details are required; length is bounded | Required fields and 12–500 character bounds found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-08 | forms | Inspect event handler and absence of network submission | Form is local-only | Prevented default submit; no fetch, XHR or form action found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-09 | accessibility | Inspect explicit labels and live regions | Form has labels, alert and status feedback | Labels, role=alert and role=status live regions found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-10 | accessibility | Inspect mobile menu state and CSS focus rule | Menu has expanded state and focus is not removed | aria-expanded and aria-controls found; no outline:none rule | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-11 | browser compatibility | Inspect encoding and external runtime dependencies | UTF-8 and no external CDN dependency | UTF-8 declared; no CDN or external font import found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-12 | error handling | Inspect try/catch coverage and Escape handler | Optional APIs fail safely; mobile menu has keyboard close | Three catch blocks and Escape handler found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-13 | accessibility | Inspect localized accessible name for language controls | Language group has a translated accessible name | kk, ru and en label key and JS attribute update found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-14 | links / accessibility | Inspect explicit keyboard focus styling and referrer policy | Focus indicator exists and external links suppress referrer | Focus-visible rule and no-referrer attributes found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-15 | content / links | Confirm no city label is published and project links point to their project folders | No city label; three source-specific project paths | City label removed; source-specific paths used | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-16 | localization | Check the skill/project tag keys exist in all locale dictionaries and have matching markup hooks | All tags have language entries | Tag translation keys and markup hooks found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-17 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-01 | content / navigation | Check that home, about, education, activities, skills, projects, interests, goals and contact sections exist | All nine sections exist | All required section IDs found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-02 | navigation | Parse in-page href targets and compare them with IDs | Every hash link resolves | All local targets resolve in source | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-03 | localization | Read language-control data attributes | kk, ru and en controls exist | All three controls found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-04 | localization | Extract keys from each locale dictionary | All three dictionaries have the same keys | Key sets match | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-05 | responsive layout | Inspect CSS media-query breakpoints | Tablet and mobile breakpoints exist | 900 px and 640 px breakpoints found; actual visual overflow not measured | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-06 | links / security | Inspect external anchors for target, rel and referrer policy | External links use safe new-tab attributes | All external anchors contain the required attributes | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-07 | forms | Inspect form, select and textarea requirements | Topic and details are required; length is bounded | Required fields and 12–500 character bounds found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-08 | privacy / forms | Inspect event handler and absence of network submission | Form is local-only | Prevented default submit; no fetch, XHR or form action found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-09 | accessibility | Inspect explicit labels and live regions | Form has labels, alert and status feedback | Labels, role=alert and role=status live regions found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-10 | accessibility | Inspect mobile menu state and keyboard close logic | Menu exposes state and closes with Escape | aria-expanded, aria-controls and Escape handler found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-11 | compatibility | Inspect encoding and external runtime dependencies | UTF-8 and no external CDN dependency | UTF-8 declared; no CDN or external font import found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-12 | error handling | Inspect optional browser API error handling | Optional APIs fail safely | Three catch blocks found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-13 | accessibility / localization | Inspect localized accessible name for language controls | Language group has translated accessible name | kk, ru and en label keys found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-14 | accessibility / security | Inspect focus styling and referrer policy | Visible focus and no-referrer attributes exist | Focus-visible rule and referrer policies found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-15 | projects / links | Check Restaurant-serve-system repository URL and project label | Restaurant project link is present | Exact GitHub repository URL and locale key found | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-16 | personal content | Check education and activities contain author-provided details | KBTU, School No. 188, ICPC, KBTUOPEN, NUOPEN and Cedar Point appear | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-17 | personal content | Check interests and career goals | Manhwa, anime, Data Science and Machine Learning are present | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-18 | skills | Check C++, Java, Python, SQL, Git and GitHub; ensure SQL variants are not duplicated as separate skills | Required skills are grouped correctly | C++, Java, Python, SQL, Git and GitHub found; MySQL/PostgreSQL omitted from the short list | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-19 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL — expected until CP5 | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 
 ### 7.3 Automated checks
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check` for both JavaScript files, followed by the 17 static Python tests | JavaScript syntax step completed successfully; Python suite reports 16 passing tests and one expected deployment-related failure on the latest run (run 47789432744, commit 26e93d413d0ffc12581aa9fcbe165832d301990a) |
-| Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL |
+| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded. Run 47810815898 completed with 18 passing tests and one deployment-related failure on commit `e12a6c42d5bc28fd017f3ba4000bcb6279e8df7b`. |
+| Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
-Latest recorded test summary:
+Latest verified run: [GitHub Actions run 47810815898](https://github.com/yrysbekshadi/Software/actions/runs/47810815898).
 
 ```text
 Check JavaScript syntax: success
-Ran 17 tests
-16 tests passed
-1 failure: test_17_deployed_https_url_recorded
-Reason: no public HTTPS URL recorded in report.md §9.1
+Ran 19 tests
+18 tests passed
+1 failure: test_19_deployed_https_url_recorded
+Reason: no public HTTPS URL recorded in report.md §9.1; CP5 deployment is not complete.
 ```
 
 ### 7.4 Manual user test
