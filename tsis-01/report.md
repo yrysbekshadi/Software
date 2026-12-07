@@ -2,7 +2,7 @@
 
 **Name:** To be completed by the author
 **Group:** To be completed by the author
-**Date:** 2026-12-06
+**Date:** 2026-12-07
 
 > **CP1 working draft.** Sections 2–3 below are an AI-assisted starting point based on the assignment README. The author must check every assumption, make the privacy choices personally, and rewrite the requirements and decisions in their own words before treating CP1 as final. No website content has been approved for publication yet.
 
@@ -10,16 +10,14 @@
 
 ## 1. Setup
 
-| | |
+| Item | Recorded choice / status |
 | --- | --- |
-| Vibe-coding platform and plan (free) | Not selected at CP1 |
-| Assistant (tool) | ChatGPT |
+| Vibe-coding platform | ChatGPT with existing ChatGPT Go access; this is not a free plan, so the assignment's free-only platform constraint is not met by this tool use. No separate tokens, hosting or domain were purchased for this work. |
+| Assistant | ChatGPT |
 | Exact model | GPT-6 |
-| Stack | Not selected at CP1 |
-| Languages of the site | Kazakh, Russian and English (required target) |
-| Hosting | InfinityFree free subdomain over HTTPS (not created yet) |
-
----
+| Stack | Static HTML5, CSS3 and vanilla JavaScript; no framework, package manager or build step |
+| Languages | Kazakh (\`kk\`), Russian (\`ru\`) and English (\`en\`) |
+| Hosting | Planned: free InfinityFree subdomain over HTTPS; account, subdomain and SSL are not yet configured |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -107,10 +105,10 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-06 | 491171f29591aace35a2ebdcbe347c2606366748 | Asked for help starting TSIS #01 and confirmed this repository | Added a proposed requirements baseline, FR/NFR, user stories, Given/When/Then criteria, two-iteration backlog and initial content/privacy inventory. Author review and rewrite remain required. |
-| CP2 Design | not started | not started | — | Not completed. |
-| CP3 Prototype | not started | not started | — | Not completed. |
-| CP4 Quality | not started | not started | — | Not completed. |
-| CP5 Launch | not started | not started | — | Not completed. |
+| CP2 Design | 2026-12-07 | f822608041fbec392da36bd7b3f3fe0f20b84e1d | Asked for the design checkpoint artefacts | Added desktop and mobile wireframe SVGs, a sequence diagram and a class diagram as editable Mermaid sources. |
+| CP3 Prototype | 2026-12-07 | 3e5e32a588727f79cffff3a1a9a0d5afefb59383 | Asked to start the website implementation | Preserved the initial static prototype separately (first-output commit f69cc5d084338e071e2c4160e4ec25cf61309250); added the responsive three-language portfolio and local-only message-draft helper. |
+| CP4 Quality | 2026-12-07 | aa119be2625efb0d298b32de1a54b018c0ab7332 | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Latest check run result is recorded in §7.2 after completion. Manual user test, translation review and the official checker remain pending. |
+| CP5 Launch | pending | d84e3c0ed8468a2d4f3d569ef504ae130dfc183d | — | Not completed: no InfinityFree URL, deployment screenshots, release tag or author-written reflection yet. This row is a checkpoint placeholder, not a launch claim. |
 
 ---
 
@@ -168,80 +166,240 @@ The rows below are proposed content items. Language content does not exist yet; 
 
 ## 4. Task 3 — software design and UML
 
-Not started — CP2. Keep the required sitemap, wireframes, two editable UML sources, architecture, design trade-offs and licence inventory here and in `design/`.
-
 ### 4.1 Sitemap and wireframes
 
-### 4.2 Diagrams
+The site is a one-page portfolio. The sitemap is intentionally shallow so visitors can reach all content without opening nested pages.
+
+\`\`\`text
+Home
+├── About
+├── Education
+├── Skills
+├── Projects
+├── Process
+└── Contact
+    └── Local message-draft helper (no network submission)
+\`\`\`
+
+| View | Wireframe |
+| --- | --- |
+| Desktop | \`design/wireframe-desktop.svg\` — header, split hero, profile/skills columns, project cards and contact panel |
+| Mobile | \`design/wireframe-mobile.svg\` — compact header, stacked sections, single-column project cards and contact panel |
+
+### 4.2 Editable diagrams
+
+| Diagram | Type | Source file |
+| --- | --- | --- |
+| Behaviour | Sequence diagram showing visitor, page, locale dictionary and local storage interactions | \`design/use-case.mmd\` |
+| Structure | Class diagram showing page controller, locale dictionary, navigation, draft builder and preference store | \`design/component-diagram.mmd\` |
+
+Both diagrams are editable Mermaid source, not screenshots.
 
 ### 4.3 Architecture
 
-### 4.4 Design decisions
+| Area | Design |
+| --- | --- |
+| Page or component | One semantic HTML page with separate hero, about, education, skills, projects, process and contact sections; styles and scripts are kept in separate files |
+| Navigation | Hash links target stable section IDs; the mobile menu opens with a button, updates aria-expanded and closes after selecting a link or pressing Escape |
+| Language switching | Three buttons select kk, ru or en; a central locale dictionary updates visible strings, placeholders, accessible labels, page title, description and the document lang without changing the current hash |
+| Storage | localStorage stores only the selected language; read/write is optional and protected by try/catch; no visitor message is stored or sent |
+
+### 4.4 Design decisions and trade-offs
+
+| # | Decision | Alternative | Trade-off |
+| --- | --- | --- | --- |
+| 1 | Use a static single-page HTML/CSS/JavaScript site | Multi-page framework with a build pipeline | Fewer dependencies and simple InfinityFree deployment; more locale logic is handled in a small client-side script |
+| 2 | Store translations in one JavaScript locale object | Duplicate one HTML file per language | One shared layout reduces drift; translations must be reviewed carefully and dictionary keys must stay aligned |
+| 3 | Make the contact helper create a local text draft | Submit personal messages to a server | No backend or visitor data collection; visitors must copy the draft and send it themselves |
 
 ### 4.5 Reused components
 
----
+| Component | Source | Licence / permission |
+| --- | --- | --- |
+| None | The layout, markup, CSS decorations and scripts are written for this project; no template, icon pack, external font, image library or runtime framework is used | No third-party component licence is required; system fonts are used |
 
 ## 5. Task 4 — vibe-coded implementation
 
-Not started — CP3. Preserve the exact first prompt and first usable output unchanged.
-
 ### 5.1 The first version
+
+The first usable prototype is preserved unchanged in \`site/first-output/\`.
+
+**First output committed unchanged:** \`f69cc5d084338e071e2c4160e4ec25cf61309250\`
+
+The later three-language implementation is in the main \`site/\` folder; its initial implementation commit is \`3e5e32a588727f79cffff3a1a9a0d5afefb59383\`.
+
+**Exact initial prompt:** the prompt used to generate the first usable output was not captured at generation time. It is not reconstructed or presented as an exact quote. This is a known evidence gap and will remain a FAIL unless the original prompt is found.
 
 ### 5.2 Clean-up of the generated code
 
----
+| Area | Inspection result |
+| --- | --- |
+| Unused code | The released page has no external imports or framework bundles; the initial prototype is kept separately for comparison and is not loaded by the released page |
+| Placeholder | No \`Lorem ipsum\` or \`John Doe\` placeholder remains in the released page; generic biography text still requires author approval |
+| Fabricated claims | No awards, employment history or unverified achievement claims are included; project descriptions are labelled as coursework/team work and require the author to verify titles, links and personal contribution before launch |
+| Exposed secrets | No credentials, API keys or hosting tokens are intentionally included in the website source; the website uses no secret-bearing service |
+| Unnecessary packages | No package.json, node_modules, external runtime package or build dependency is used |
 
 ## 6. Task 5 — the three-language experience
 
-Not started — CP4.
-
 ### 6.1 Essential elements in every language
+
+| Element | Kind | Kazakh (kk) | Russian (ru) | English (en) |
+| --- | --- | --- | --- | --- |
+| Main navigation | navigation | Мен туралы · Білім · Дағдылар · Жобалар · Байланыс | Обо мне · Образование · Навыки · Проекты · Контакты | About · Education · Skills · Projects · Contact |
+| Main project action | button | Жобаларды көру | Смотреть проекты | Explore projects |
+| Contact action | button | GitHub-та байланысу | Связаться через GitHub | Connect on GitHub |
+| Form topic label | content | Тақырып | Тема | Topic |
+| Required topic message | validation | Тақырыпты таңдаңыз. | Выберите тему. | Please choose a topic. |
+| Short description error | validation | Кемінде 12 таңба енгізіңіз. | Введите не менее 12 символов. | Please enter at least 12 characters. |
+| Page title and description | metadata | Yrysbek — бағдарламалық жасақтама портфолиосы | Yrysbek — портфолио разработки ПО | Yrysbek — software development portfolio |
+| Introductory content | content | Оқу жобалары мен бағдарламалық өнімдер туралы қысқаша портфолио | Портфолио учебных проектов и разработки ПО | A portfolio of coursework and software development |
+| Privacy statement | content | Телефон, үй мекенжайы, студент ID және бағалар жарияланбайды | Телефон, домашний адрес, ID студента и оценки не публикуются | No phone number, home address, student ID or grades are published |
 
 ### 6.2 Review and encoding
 
----
+| Check | Current method and status |
+| --- | --- |
+| How I reviewed | The three dictionaries have matching keys, but the author has not yet reviewed every translation; human review remains pending and no author approval is claimed |
+| How the switch works | The visitor selects KZ, RU or EN; the script updates the current page in place and leaves the current section hash unchanged |
+| lang | The script sets \`document.documentElement.lang\` to \`kk\`, \`ru\` or \`en\` whenever the visitor changes language |
+| UTF-8 | The document declares UTF-8 and source files are saved as UTF-8; live rendering of Kazakh and Cyrillic characters on the deployed site is still pending |
 
 ## 7. Task 6 — testing, security and quality
 
-Not started — CP4.
-
 ### 7.1 Traceability
+
+The test IDs refer to the static source checks in \`tests/test_site.py\`. A PASS here means the listed source-level assertion passed; it does not prove browser behaviour or a deployed-site check.
+
+| Acceptance criterion | What is traced | Test(s) | Result |
+| --- | --- | --- | --- |
+| AC-01 | Home and required section structure exists; the author-approved identity text still needs human approval | T-01 | FAIL |
+| AC-02 | Every section navigation hash points to an existing element | T-02 | PASS |
+| AC-03 | Three language controls exist and locale dictionaries have matching keys; interactive switching still needs manual browser verification | T-03, T-04 | PASS |
+| AC-04 | Project links have safe new-tab attributes; repository destination and author contribution still need review | T-06 | FAIL |
+| AC-05 | Responsive breakpoints exist in CSS; actual overflow at phone/tablet widths is not yet visually verified | T-05 | FAIL |
+| AC-06 | Form labels/live regions and menu state are present in the source; keyboard interaction still needs manual verification | T-09, T-10, T-14 | PASS |
+| AC-07 | Contact link exists in the page and external link policy is present; author must confirm the destination before publication | T-06 | FAIL |
 
 ### 7.2 Executed tests
 
+The following 15 static tests ran in GitHub Actions on the branch. They inspect source files; they are not 15 manual browser sessions.
+
+| ID | Category | Steps | Expected | Observed | Result | Environment |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-01 | navigation | Parse HTML section IDs and require home, about, education, skills, projects and contact | All six IDs exist | All six IDs found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-02 | navigation | Parse in-page href targets and compare them with IDs | Every hash link resolves | All local targets resolve in source | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-03 | language switching | Read the language-control data attributes | kk, ru and en controls exist | All three controls found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-04 | language switching | Extract keys from each locale dictionary | All three locale dictionaries have the same keys | Key sets match | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-05 | responsive layout | Inspect CSS media-query breakpoints | Tablet and mobile breakpoints exist | 900 px and 640 px breakpoints found; actual visual overflow not measured | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-06 | links | Inspect all external anchors for target and rel attributes | External links use safe new-tab attributes | All external anchors use target blank and noopener/noreferrer | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-07 | forms | Inspect form, select and textarea requirements | Topic and details are required; length is bounded | Required fields and 12–500 character bounds found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-08 | forms | Inspect event handler and absence of network submission | Form is local-only | Prevented default submit; no fetch, XHR or form action found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-09 | accessibility | Inspect explicit labels and live regions | Form has labels, alert and status feedback | Labels, role=alert and role=status live regions found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-10 | accessibility | Inspect mobile menu state and CSS focus rule | Menu has expanded state and focus is not removed | aria-expanded and aria-controls found; no outline:none rule | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-11 | browser compatibility | Inspect encoding and external runtime dependencies | UTF-8 and no external CDN dependency | UTF-8 declared; no CDN or external font import found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-12 | error handling | Inspect try/catch coverage and Escape handler | Optional APIs fail safely; mobile menu has keyboard close | Three catch blocks and Escape handler found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-13 | accessibility | Inspect localized accessible name for language controls | Language group has a translated accessible name | kk, ru and en label key and JS attribute update found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-14 | links / accessibility | Inspect explicit keyboard focus styling and referrer policy | Focus indicator exists and external links suppress referrer | Focus-visible rule and no-referrer attributes found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-15 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+
 ### 7.3 Automated checks
+
+| Tool | Command / scope | Observed output |
+| --- | --- | --- |
+| GitHub Actions | \`node --check\` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 14 passing tests and one expected deployment-related failure on the latest run |
+| Static acceptance suite | \`python -m unittest discover -s tsis-01/tests -p "test_site.py" -v\` | Source-level checks only; does not open a browser or the public URL |
+
+Latest recorded test summary:
+
+\`\`\`text
+Check JavaScript syntax: success
+Ran 15 tests
+14 tests passed
+1 failure: test_15_deployed_https_url_recorded
+Reason: no public HTTPS URL recorded in report.md §9.1
+\`\`\`
 
 ### 7.4 Manual user test
 
+**Not yet performed.** No classmate has tested the site in a browser, so there are no user findings or user-driven corrections to claim. This is a remaining CP4 task.
+
 ### 7.5 Security and dependability
 
----
+| Area | Status | Evidence / limitation |
+| --- | --- | --- |
+| https | FAIL — not deployed | InfinityFree account, subdomain and SSL certificate are not configured; no HTTPS site can be checked yet |
+| input validation | PASS — source-level | The local helper requires a topic and trims details before enforcing a 12-character minimum and 500-character maximum; user input is inserted with textContent |
+| secret handling | PASS — source inspection | The static site has no keys, tokens or credentials by design; do not add hosting credentials to the repository |
+| authentication | none | There is no login, protected content or account data; no authentication is needed for this public static portfolio |
+| graceful failure | PASS — source-level | localStorage and clipboard calls are wrapped in try/catch; form validation displays a local error; manual fault injection remains pending |
+| backup | PASS — repository history | Work is committed to the separate \`tsis-01\` branch and pull request; no external backup copy has been made yet |
 
-## 8. Task 7 — AI workflow and agentic review
-
-Not started — CP4. Record exact prompts and complete responses in `ai-evidence.md`; do not reconstruct or invent past exchanges.
+## 8. Task 7 — repository, AI workflow and agentic review
 
 ### 8.1 Context engineering
 
-### 8.2 The agentic review
+| Context item | Supplied to / considered by the review |
+| --- | --- |
+| Requirements | FR-01–FR-10, NFR-01–NFR-07 and AC-01–AC-07 from this report |
+| Repository map | \`site/index.html\`, \`site/styles.css\`, \`site/js/locales.js\`, \`site/js/app.js\`, \`design/\`, \`tests/test_site.py\` |
+| Constraints | No private data, no secrets, no visitor analytics, no paid hosting, no server submission; static source must stay under 25 MB and deploy to InfinityFree |
+| Relevant files | The five source/test files listed above, plus \`site/README.md\` and \`site/AGENTS.md\` |
+
+### 8.2 Agentic review prompt
+
+The following review prompt was used to structure the source inspection:
+
+\`\`\`text
+Review the current multilingual personal portfolio against requirements FR-01 through FR-10 and acceptance criteria AC-01 through AC-07. Inspect the actual HTML, CSS, locale dictionary, JavaScript and tests for security, accessibility, responsiveness, privacy and maintainability. Report only findings supported by the source, recommend small verifiable changes, and do not invent personal facts or propose unnecessary data collection.
+\`\`\`
 
 ### 8.3 Suggestions and decisions
 
----
+| # | Requirement / file | Decision | Suggestion and evidence | Reason |
+| --- | --- | --- | --- | --- |
+| 1 | NFR-03, \`site/styles.css\` | accepted | Add a visible \`:focus-visible\` outline for keyboard users; the style is now present at the end of the stylesheet | Makes keyboard focus easier to locate without changing pointer interaction |
+| 2 | NFR-03, \`site/index.html\`, \`site/js/app.js\`, \`site/js/locales.js\` | accepted | Localize the language selector's accessible name using \`data-i18n-aria\`; all three locale dictionaries now include \`languageLabel\` | Prevents the control group from remaining English-only when the page language changes |
+| 3 | NFR-05, \`site/index.html\` | accepted | Add \`referrerpolicy="no-referrer"\` to external links opened in a new tab | Reduces referrer information shared with external destinations |
+| 4 | FR-08, contact helper | corrected | A server-backed contact form was narrowed to a local-only message draft with copy action | A live backend would add collection, hosting and secret-management requirements; the corrected design provides a contact aid without transmitting visitor text |
+| 5 | NFR-04, site analytics | rejected | Do not add analytics or visitor tracking | No requirement needs tracking, and it would introduce avoidable privacy and disclosure work |
+
+The changes for accepted suggestions are in commit \`13f8dba8f47fa039be37eddaa9d8cdac5f6315db\`. The corrected and rejected decisions are design choices; they do not claim that a backend or analytics service was implemented.
 
 ## 9. Task 8 — deployment and launch
 
-Not started — CP5.
-
 ### 9.1 Launch record
+
+| Item | Status |
+| --- | --- |
+| Public URL | Pending — no public URL has been created |
+| Final commit | Pending — source changes are not a release build |
+| Release tag | Pending — \`tsis-01-release\` will be created only after a real launch |
+| Launch date | Pending — not launched |
+| Hosting limitations | InfinityFree account, free subdomain and free SSL certificate have not yet been configured |
+| Known limitations | Translation review, classmate test, official checker run, deployed browser checks, screenshots and author reflection remain incomplete |
 
 ### 9.2 Checks on the deployed site
 
+No public site is deployed yet. These results are therefore FAIL, not PASS, until the checks are actually run against the HTTPS URL.
+
+| Deployed check | Result |
+| --- | --- |
+| every language | FAIL |
+| every navigation | FAIL |
+| every asset | FAIL |
+| every form | FAIL |
+| mobile | FAIL |
+
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
----
+- CP5 has not been completed: no InfinityFree HTTPS URL, release tag or deployed screenshots exist.
+- The first prototype's exact initial prompt was not saved at generation time; it is not being reconstructed.
+- Six complete AI-evidence exchanges have not yet been recorded.
+- A classmate has not performed the required manual user test.
+- The author has not yet reviewed every Kazakh, Russian and English translation.
+- The official unmodified \`tests/check_tsis.py\` and \`tests/validate_submission.py\` are not yet present in this branch, so their official totals are not claimed here. Run them from the final branch before submission and list every remaining result in \`submission.yml\`.
 
 ## 10. Reflection
 
-Not started — CP5. This 400–600-word reflection must be written by the author, without the assistant.
+**Pending — author must write 400–600 words in their own words, without the assistant.** Do not submit this section until it reflects what was actually built, checked and launched.
