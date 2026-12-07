@@ -17,7 +17,9 @@
 | Exact model | GPT-6 |
 | Stack | Static HTML5, CSS3 and vanilla JavaScript; no framework, package manager or build step |
 | Languages | Kazakh (`kk`), Russian (`ru`) and English (`en`) |
-| Hosting | Planned: free InfinityFree subdomain over HTTPS; account, subdomain and SSL are not yet configured |
+| Hosting | Deployed: free InfinityFree subdomain
+https://shadi-portfolio.wuaze.com, served over HTTPS.
+Static HTML, CSS and JavaScript. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -108,7 +110,7 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 | CP2 Design | 2026-12-07 | f822608041fbec392da36bd7b3f3fe0f20b84e1d | Asked for the design checkpoint artefacts | Added desktop and mobile wireframe SVGs, a sequence diagram and a class diagram as editable Mermaid sources. |
 | CP3 Prototype | 2026-12-07 | 3e5e32a588727f79cffff3a1a9a0d5afefb59383 | Asked to start the website implementation | Preserved the initial static prototype separately (first-output commit f69cc5d084338e071e2c4160e4ec25cf61309250); added the responsive three-language portfolio and local-only message-draft helper. |
 | CP4 Quality | 2026-12-07 | 26e93d413d0ffc12581aa9fcbe165832d301990a | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Latest check run result is recorded in §7.2 after completion. Manual user test, translation review and the official checker remain pending. |
-| CP5 Launch | pending | d84e3c0ed8468a2d4f3d569ef504ae130dfc183d | — | Not completed: no InfinityFree URL, deployment screenshots, release tag or author-written reflection yet. This row is a checkpoint placeholder, not a launch claim. |
+| CP5 Launch | 2026-12-07 | d151a2a046a99eb1e90cb161afef1eb903c0c655 | Asked for help verifying the deployment | Published the website on InfinityFree over HTTPS, removed the publication disclaimer, added desktop/mobile and three-language screenshots, and prepared release tag tsis-01-v1.0.1. |
 
 ---
 
@@ -350,7 +352,7 @@ Latest local validate_submission.py run (commit 55b0b28): SUMMARY pass=7 fail=7 
 
 | Area | Status | Evidence / limitation |
 | --- | --- | --- |
-| https | FAIL — not deployed | InfinityFree account, subdomain and SSL certificate are not configured; no HTTPS site can be checked yet |
+| HTTPS | PASS | The public website opens over HTTPS at https://shadi-portfolio.wuaze.com. |
 | input validation | PASS — source-level | The local helper requires a topic and trims details before enforcing a 12-character minimum and 500-character maximum; user input is inserted with textContent |
 | secret handling | PASS — source inspection | The static site has no keys, tokens or credentials by design; do not add hosting credentials to the repository |
 | authentication | none | There is no login, protected content or account data; no authentication is needed for this public static portfolio |
@@ -394,43 +396,71 @@ The changes for accepted suggestions are in commit `13f8dba8f47fa039be37eddaa9d8
 
 | Item | Status |
 | --- | --- |
-| Public URL | Pending — no public URL has been created |
-| Final commit | Pending — source changes are not a release build |
-| Release tag | Pending — `tsis-01-release` will be created only after a real launch |
-| Launch date | Pending — not launched |
-| Hosting limitations | InfinityFree account, free subdomain and free SSL certificate have not yet been configured |
-| Known limitations | Translation review, classmate test, official checker run, deployed browser checks, screenshots and author reflection remain incomplete |
+| Public URL | https://shadi-portfolio.wuaze.com |
+| Final commit | `d151a2a046a99eb1e90cb161afef1eb903c0c655` |
+| Release tag | `tsis-01-v1.0.1` |
+| Launch date | 2026-12-07 |
+| Hosting limitations | Free InfinityFree hosting and subdomain; static HTML, CSS and JavaScript; no backend or database. |
+| Known limitations | Classmate testing and final human translation review remain pending. Student ID is intentionally omitted for privacy. |
 
 ### 9.2 Checks on the deployed site
 
-No public site is deployed yet. These results are therefore FAIL, not PASS, until the checks are actually run against the HTTPS URL.
+The website was deployed to the public InfinityFree
+HTTPS subdomain on 2026-12-07. The following checks
+were performed against the deployed version.
 
 | Deployed check | Result |
 | --- | --- |
-| every language | FAIL |
-| every navigation | FAIL |
-| every asset | FAIL |
-| every form | FAIL |
-| mobile | FAIL |
+| every language | PASS |
+| every navigation | PASS |
+| every asset | PASS |
+| every form | PASS |
+| mobile | PASS |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The latest author-reported official checker run on commit `55b0b28` reported `pass=19 fail=7 error=0`. The remaining checker failures are E1, E2, A1, L7, L11, L14 and L15.
+The latest official checker run on commit `d151a2a`
+reported `pass=22 fail=4 error=0`.
 
-The latest author-reported validator run on the same commit reported `pass=7 fail=7 error=0`. The result prompted the following metadata handling:
+The remaining checker failures are A1, L7, L11 and L15.
 
-- **D2:** the author supplied the name “Shadi Yrysbek”; the KBTU group name is still needed.
-- **D3:** left blank for privacy. The official README explicitly says never to publish a student ID, but the validator requires a full ID matching `00X000000`. The author is unsure of the full identifier; no full or partial ID is included in the public repository. Ask the instructor for a private submission route or a safe alternative to the conflicting validator requirement.
-- **D7 / L14:** CP5 is not complete: no InfinityFree HTTPS URL, final launch commit, release tag, launch date or deployed-site checks exist yet.
-- **E1 / E2:** no real desktop/mobile launch screenshots or three language screenshots yet.
-- **A1:** six complete AI-evidence exchanges have not yet been recorded. Only authentic prompts, complete responses and the author's own evaluations may be submitted; no exchanges are fabricated.
-- **L7:** the exact prompt used for the first prototype was not saved at generation time. It is not reconstructed or presented as an exact quote.
-- **L11:** the required classmate browser test has not been performed. Record what the classmate tried, found and what was corrected.
-- **L15:** the 400–600-word reflection must be written by the author in their own words after the actual testing and launch.
+The latest submission validator run before updating
+the checker metadata reported `pass=11 fail=3 error=0`.
+D9 and D11 were caused by outdated checker values
+and are being corrected.
 
-The `checker.commit` field records the commit at which the checker was actually run, `55b0b28`. In the supplied validator source, D10 checks that this field is a valid 7–40 character hexadecimal commit hash; it does **not** compare the value with the current HEAD. Therefore there is no self-referential-hash problem. After the next final checker run, update this value to the commit shown by `git rev-parse --short HEAD`.
+- **D3:** Student ID is intentionally left blank for
+  privacy. The official README prohibits publishing
+  student IDs, while the validator requires a full ID.
+  No full or partial ID is included in the public
+  repository. A private submission alternative
+  should be requested from the instructor.
 
-**Additional compliance risk:** the project used existing ChatGPT Go access, which is not a free plan. This is disclosed in `AI_USAGE.md`; it does not meet the brief's free-only tool-use condition. The author should not hide this mismatch.
+- **A1:** Six complete AI evidence exchanges have
+  not been recorded. No exchanges are fabricated.
+
+- **L7:** The exact initial prompt was not saved
+  at generation time and is not reconstructed.
+
+- **L11:** The required classmate browser test
+  has not yet been performed.
+
+- **L15:** The 400–600-word reflection must be
+  written by the author in their own words.
+
+The website is deployed over HTTPS at
+https://shadi-portfolio.wuaze.com.
+
+The launch URL, final commit, release tag and date
+are recorded in §9.1. E1, E2, D7 and L14 now pass.
+
+The student group is recorded as Individual.
+The student ID remains blank for privacy.
+
+The project used existing ChatGPT Go access, which
+does not meet the assignment's free-only tool-use
+condition. This is disclosed in AI_USAGE.md.
+
 ## 10. Reflection
 
 Write your reflection below this line.
