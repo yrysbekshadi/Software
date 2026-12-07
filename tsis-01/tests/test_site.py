@@ -112,6 +112,18 @@ class PortfolioAcceptanceTests(unittest.TestCase):
         for attrs in links:
             self.assertIn('referrerpolicy="no-referrer"', attrs)
 
+    def test_15_public_content_avoids_location_and_uses_verified_project_paths(self):
+        self.assertNotIn("ALMATY / 2026", HTML)
+        self.assertIn('data-i18n="heroMeta"', HTML)
+        self.assertIn("Software/tree/sis-04/sis-04/app", HTML)
+        self.assertIn("Software/tree/sis-05/sis-05/project", HTML)
+        self.assertIn("Data-Mining/tree/part3/notebooks/airline_satisfaction.ipynb", HTML)
+
+    def test_16_tag_labels_have_all_three_locale_keys(self):
+        for key in ("tagTesting", "tagValidation", "tagTests", "tagDataMining", "tagVisualisation"):
+            self.assertIn(key + ":", LOCALES)
+            self.assertIn('data-i18n="' + key + '"', HTML)
+
     # Deployed-site check: expected to fail until CP5 hosting is completed.
     def test_15_deployed_https_url_recorded(self):
         if "### 9.1" not in REPORT or "### 9.2" not in REPORT:
