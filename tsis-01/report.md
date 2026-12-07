@@ -131,6 +131,13 @@ The source contains three locale dictionaries. The author supplied the school, c
 | Profile photograph | omitted | omitted | omitted | No photograph included | No permission required; no image of another person is published |
 | Privacy note | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted text based on the site's no-collection design; owner: author | Must be checked against the final deployed site before publication |
 
+
+### Additional author-confirmed details — 2026-12-07
+
+The author supplied the official programme wording shown in the uploaded programme images: **6B06102 — Есептеу техникасы және бағдарламалық қамтамасыз ету** in Kazakh and **6B06102 — Вычислительная техника и программное обеспечение (ВТиПО)** in Russian. The English website uses a translation of that title, not a separate official English title.
+
+The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
+
 ### 3.2 Personal details
 
 **Decision:** `public`, `private` (behind real authentication) or `omitted`. These are proposed classifications and require the author's approval.
@@ -413,10 +420,3 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 The author clarified that the website is a personal website, not only a developer portfolio. The content plan now includes current KBTU studies, previous education at Gymnasium School No. 188 in Almaty, programming activities (ICPC course and contest, KBTUOPEN and NUOPEN), work experience at Cedar Point in the United States, technology skills, personal interests (gaming, manhwa and anime), and future goals in Data Science / Machine Learning. The short-term academic goal is to complete the current semester with more than 70 points in each subject and qualify for a scholarship.
 
 The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
-
-
-### Additional author-confirmed details — 2026-12-07
-
-The author supplied the official programme wording shown in the uploaded programme images: **6B06102 — Есептеу техникасы және бағдарламалық қамтамасыз ету** in Kazakh and **6B06102 — Вычислительная техника и программное обеспечение (ВТиПО)** in Russian. The English website uses a translation of that title, not a separate official English title.
-
-The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
