@@ -5,7 +5,7 @@ assignment: "tsis-01"
 student:
   name: "Shadi Yrysbek"
   student_id:
-  group:
+  group: "Individual"
   github: yrysbekshadi
 
 assistant:
