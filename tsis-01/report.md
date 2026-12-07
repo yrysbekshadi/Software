@@ -116,19 +116,20 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 
 ### 3.1 Content inventory
 
-The rows below are proposed content items. Language content does not exist yet; the author must approve each item before publication.
+The source now contains all three locale dictionaries. The translations and personal/project claims are still awaiting the author's review; implementation does not equal author approval.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Introduction and About text | planned | planned | planned | Author supplies and verifies facts; owner: author | Original text; author approval required |
-| Education details | planned | planned | planned | Author's confirmed education information; owner: author | Publish only institution/programme details the author approves |
-| Skills list | planned | planned | planned | Author's own verified skills; owner: author | Include only skills the author can explain and demonstrate |
-| Project descriptions and links | planned | planned | planned | Author's real repositories and project notes; owner: author | Original descriptions; project code and third-party assets retain their own licences |
-| Interests / extracurricular activities (optional) | planned | planned | planned | Author chooses what to share; owner: author | Author approval required |
-| Contact link | n/a | n/a | n/a | Candidate: author's own public professional profile; exact URL not selected | Use only an account controlled by the author |
-| Icons / visual assets | n/a | n/a | n/a | Prefer CSS-made shapes or a documented icon library | Record exact library and licence before use |
-| Profile photograph | n/a | n/a | n/a | No photograph planned for the first version | Omitted unless the author later chooses and approves one |
-| Privacy note | planned | planned | planned | Written after the site's actual data practices are known; owner: author | Original text |
+| Introduction and About text | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted draft; owner/approver: author | Must be reviewed and approved by author before launch |
+| Education and study focus | implemented; facts need author confirmation | implemented; facts need author confirmation | implemented; facts need author confirmation | General learning-path text; owner: author | No institution, award or credential is claimed in the current page |
+| Skills list | common technology names; author review pending | same technology names; author review pending | same technology names; author review pending | Drafted from the technologies used in coursework; owner: author | Include only tools the author can explain and demonstrate |
+| Project descriptions and links | translated descriptions; title names retained | translated descriptions; title names retained | translated descriptions; title names retained | Candidate repositories: yrysbekshadi/Software (branches sis-04 and sis-05) and Erna006/Data-Mining (part3); owner/contribution must be confirmed by author | Coursework/team-work disclaimer included; confirm permission and describe the author's contribution accurately |
+| Process / work approach | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted general process text; owner: author | Original text, not a claim about a specific employer |
+| Contact link | language-independent GitHub link | same | same | Candidate public profile github.com/yrysbekshadi; owner: author | Confirm the profile is author-controlled and approved for public use |
+| Local message-draft helper | labels and validation translated | labels and validation translated | labels and validation translated | Original form and JavaScript in site/ | No server submission or visitor-data collection; text exists locally in the browser |
+| Icons / visual assets | not applicable | not applicable | not applicable | Original CSS-made shapes; no external images, icon packs or fonts | No third-party visual asset used |
+| Profile photograph | omitted | omitted | omitted | No photograph included | No permission required; no image of another person is published |
+| Privacy note | implemented; author review pending | implemented; author review pending | implemented; author review pending | AI-assisted text based on the site's no-collection design; owner: author | Must be checked against the final deployed site before publication |
 
 ### 3.2 Personal details
 
