@@ -60,6 +60,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
         for attrs in links:
             self.assertIn('target="_blank"', attrs)
             self.assertIn('rel="noopener noreferrer"', attrs)
+            self.assertIn('referrerpolicy="no-referrer"', attrs)
 
     # Forms
     def test_07_message_form_has_required_fields(self):
@@ -106,7 +107,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
 
     def test_14_keyboard_focus_and_referrer_policy_are_explicit(self):
         self.assertIn(':focus-visible{outline:3px solid var(--orange)', CSS)
-        links = re.findall(r'<a\\b([^>]*href="https?://[^"]+"[^>]*)>', HTML, re.I)
+        links = re.findall(r'<a\b([^>]*href="https?://[^"]+"[^>]*)>', HTML, re.I)
         self.assertTrue(links)
         for attrs in links:
             self.assertIn('referrerpolicy="no-referrer"', attrs)
