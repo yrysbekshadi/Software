@@ -4,7 +4,7 @@
 **Group:** To be completed by the author
 **Date:** 2026-12-07
 
-> **CP1 working draft.** Sections 2–3 below are an AI-assisted starting point based on the assignment README. The author must check every assumption, make the privacy choices personally, and rewrite the requirements and decisions in their own words before treating CP1 as final. No website content has been approved for publication yet.
+> **CP1 working draft.** Sections 2–3 are an AI-assisted starting point based on the assignment README. The author must check every assumption, make the privacy choices personally, and rewrite the requirements and decisions in their own words before treating CP1 as final. Personal facts listed below were supplied by the author in chat; project contributions and translations still require final review.
 
 ---
 
@@ -116,7 +116,7 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 
 ### 3.1 Content inventory
 
-The source now contains all three locale dictionaries. The translations and personal/project claims are still awaiting the author's review; implementation does not equal author approval.
+The source contains three locale dictionaries. The author supplied the school, current university, competitions, Cedar Point work experience, interests and career/academic goals. The author must still review all translations and project contribution descriptions before public launch.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
@@ -406,3 +406,10 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 ## 10. Reflection
 
 **Pending — author must write 400–600 words in their own words, without the assistant.** Do not submit this section until it reflects what was actually built, checked and launched.
+
+
+### Personal-content update — 2026-12-07
+
+The author clarified that the website is a personal website, not only a developer portfolio. The content plan now includes current KBTU studies, previous education at Gymnasium School No. 188 in Almaty, programming activities (ICPC course and contest, KBTUOPEN and NUOPEN), work experience at Cedar Point in the United States, technology skills, personal interests (gaming, manhwa and anime), and future goals in Data Science / Machine Learning. The short-term academic goal is to complete the current semester with more than 70 points in each subject and qualify for a scholarship.
+
+The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
