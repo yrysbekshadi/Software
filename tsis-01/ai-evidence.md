@@ -1,29 +1,31 @@
 # TSIS #01 — AI Evidence
 
-At least six meaningful exchanges are required by the assignment, covering planning, implementation, testing, debugging, refactoring and review.
+The assignment requires at least six meaningful exchanges, one for each of planning, implementation, testing, debugging, refactoring and review. Each exchange must include the actual tool/model, date, context, exact prompt, complete unedited response and the author's evaluation.
 
-**CP1 status:** No complete evidence exchange is claimed in this file yet. The current planning discussion is not copied here as a complete exchange because the exact prompt/complete response pair has not been transcribed and reviewed for this evidence log. Do not invent or reconstruct exchanges. Add each real exchange immediately after it occurs, preserving its exact prompt and complete response.
+**Current status: incomplete.** AI assistance has been used to prepare design sources, website code, translations, tests and documentation. However, the exact prompt/complete response pairs have not been captured in a suitable evidence log, and the original prompt for the first usable prototype was not preserved at generation time. The log does not invent or reconstruct missing conversations. It is not yet ready for submission.
 
 ## Exchange 1 — planning
 
-Pending: paste the exact prompt, complete response, date, tool/model, context and the author's evaluation.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
 
 ## Exchange 2 — implementation
 
-Pending.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
 
 ## Exchange 3 — testing
 
-Pending.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
 
 ## Exchange 4 — debugging
 
-Pending.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
 
 ## Exchange 5 — refactoring
 
-Pending.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
 
 ## Exchange 6 — review
 
-Pending.
+Pending — the actual full prompt, complete response and author's evaluation have not been recorded in the required format.
+
+**Important:** do not paste a summary in place of an exact response; do not reconstruct the first prompt from memory; do not mark an exchange complete until all required fields and the author's own evaluation are present.

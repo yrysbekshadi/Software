@@ -17,32 +17,37 @@ site:
   final_commit:
   release_tag:
   launch_date:
-  languages: []
-  authentication:
+  languages: [kk, ru, en]
+  authentication: none
 
 counts:
   functional_requirements: 10
   nonfunctional_requirements: 7
   user_stories: 7
   acceptance_criteria: 7
-  tests: 0
-  tests_passed: 0
+  tests: 15
+  tests_passed: 14
   exchanges: 0
 
 checker:
-  pass: 3
-  fail: 15
-  error: 8
+  pass:
+  fail:
+  error:
   commit:
-  known_fails: [A1, D1, D2, E1, E2, L1, L4, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, W1, W2, W3, W4, W5, W6]
+  known_fails: []
 
-review_findings: []
+review_findings:
+  - "NFR-03 / site/styles.css: accepted visible :focus-visible outline for keyboard navigation; present in commit 13f8dba8."
+  - "NFR-03 / site/index.html, site/js/app.js, site/js/locales.js: accepted localized accessible name for the language selector; implemented in commit 13f8dba8."
+  - "NFR-05 / site/index.html: accepted referrerpolicy=no-referrer on external links; implemented in commit 13f8dba8."
+  - "FR-08 / contact helper: corrected a server-backed form suggestion to a local-only message draft to avoid collecting visitor text."
+  - "NFR-04 / analytics: rejected visitor analytics because no requirement needs tracking and it adds avoidable data collection."
 
 honesty:
-  free_plans_only:
-  content_truthful:
-  no_private_data_published:
-  permissions_obtained:
-  translations_reviewed:
-  runs_unedited:
-  ai_usage_disclosed:
+  free_plans_only: no
+  content_truthful: no
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: no
+  ai_usage_disclosed: no
