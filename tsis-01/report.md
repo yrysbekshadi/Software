@@ -147,11 +147,11 @@ The author clarified that the ICPC reference should remain simply “ICPC”; th
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| Preferred display name | public — pending author approval | Publish only the display form the author explicitly chooses. |
-| Education / study focus | public — pending author approval | Publish only verified details the author is comfortable sharing; no student ID or grades. |
-| Skills | public — pending verification | Include only technologies the author can explain and demonstrate. |
-| Project descriptions and links | public — pending approval | Include only real projects and accurately describe the author's contribution. |
-| Interests / hobbies | public — optional | Publish only interests the author deliberately chooses to share. |
+| Preferred display name | public — display form still needs author confirmation | Use only the name the author chooses to publish. |
+| Education / study focus | public — supplied by author | The site lists KBTU programme 6B06102 (ВТиПО) and Gymnasium School No. 188; do not publish student ID or grades. |
+| Skills | public — supplied by author; proficiency wording needs review | Include only technologies the author can explain and demonstrate. |
+| Project descriptions and links | public — project list supplied; contribution detail still needs confirmation | Link to real repositories and accurately describe the author's own contribution. |
+| Interests / hobbies | public — supplied by author | The author chose gaming, manhwa and anime for the site. |
 | Student ID | omitted | The assignment explicitly prohibits publishing this identifier, including in the subdomain. |
 | Home address and phone number | omitted | Explicitly prohibited and unnecessary for a public portfolio. |
 | Grades, transcripts and certificates as files | omitted | Private educational information and documents are not needed to demonstrate skills. |
@@ -326,17 +326,20 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded. Latest verified run 47811429441 completed with 18 passing tests and one deployment-related failure on commit `4741f558a59bc6bfef2729008031b3f895f66eee`. |
+| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded; 19 source-level tests ran, 18 passed and the expected deployment-related test failed because CP5 is not complete. |
+| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `304ae67` | First official run: 17 PASS, 9 FAIL, 0 ERROR. The report traceability and test-category rows were corrected afterwards; rerun on the latest commit is required. |
+| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `304ae67` | First run: 6 PASS, 8 FAIL, 0 ERROR. Missing author metadata, launch data and checker metadata remain to be completed. |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
-Latest verified run: [GitHub Actions run 47811429441](https://github.com/yrysbekshadi/Software/actions/runs/47811429441).
+Latest verified GitHub Actions run: [run 47813581518](https://github.com/yrysbekshadi/Software/actions/runs/47813581518), on commit `e3eef14b9c760b7b59df31200f87059983514157`.
 
 ```text
-Check JavaScript syntax: success
+GitHub Actions: JavaScript syntax checks succeeded
 Ran 19 tests
 18 tests passed
 1 failure: test_19_deployed_https_url_recorded
-Reason: no public HTTPS URL recorded in report.md §9.1; CP5 deployment is not complete.
+Official check_tsis.py initial run: SUMMARY pass=17 fail=9 error=0 (26 checks)
+Official validate_submission.py initial run: SUMMARY pass=6 fail=8 error=0 (14 checks)
 ```
 
 ### 7.4 Manual user test
