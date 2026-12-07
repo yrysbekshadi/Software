@@ -107,7 +107,7 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 | CP1 Requirements | 2026-12-06 | 491171f29591aace35a2ebdcbe347c2606366748 | Asked for help starting TSIS #01 and confirmed this repository | Added a proposed requirements baseline, FR/NFR, user stories, Given/When/Then criteria, two-iteration backlog and initial content/privacy inventory. Author review and rewrite remain required. |
 | CP2 Design | 2026-12-07 | f822608041fbec392da36bd7b3f3fe0f20b84e1d | Asked for the design checkpoint artefacts | Added desktop and mobile wireframe SVGs, a sequence diagram and a class diagram as editable Mermaid sources. |
 | CP3 Prototype | 2026-12-07 | 3e5e32a588727f79cffff3a1a9a0d5afefb59383 | Asked to start the website implementation | Preserved the initial static prototype separately (first-output commit f69cc5d084338e071e2c4160e4ec25cf61309250); added the responsive three-language portfolio and local-only message-draft helper. |
-| CP4 Quality | 2026-12-07 | aa119be2625efb0d298b32de1a54b018c0ab7332 | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Latest check run result is recorded in §7.2 after completion. Manual user test, translation review and the official checker remain pending. |
+| CP4 Quality | 2026-12-07 | 26e93d413d0ffc12581aa9fcbe165832d301990a | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Latest check run result is recorded in §7.2 after completion. Manual user test, translation review and the official checker remain pending. |
 | CP5 Launch | pending | d84e3c0ed8468a2d4f3d569ef504ae130dfc183d | — | Not completed: no InfinityFree URL, deployment screenshots, release tag or author-written reflection yet. This row is a checkpoint placeholder, not a launch claim. |
 
 ---
@@ -310,7 +310,7 @@ The following 17 static tests ran in GitHub Actions on the branch. They inspect 
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 16 passing tests and one expected deployment-related failure on the latest run |
+| GitHub Actions | `node --check` for both JavaScript files, followed by the 17 static Python tests | JavaScript syntax step completed successfully; Python suite reports 16 passing tests and one expected deployment-related failure on the latest run (run 47789432744, commit 26e93d413d0ffc12581aa9fcbe165832d301990a) |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL |
 
 Latest recorded test summary:
@@ -319,7 +319,7 @@ Latest recorded test summary:
 Check JavaScript syntax: success
 Ran 17 tests
 16 tests passed
-1 failure: test_16_deployed_https_url_recorded
+1 failure: test_17_deployed_https_url_recorded
 Reason: no public HTTPS URL recorded in report.md §9.1
 ```
 
