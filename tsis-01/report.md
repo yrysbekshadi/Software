@@ -283,7 +283,7 @@ The test IDs refer to the static source checks in `tests/test_site.py`. A PASS h
 
 ### 7.2 Executed tests
 
-The following 16 static tests ran in GitHub Actions on the branch. They inspect source files; they are not 15 manual browser sessions.
+The following 17 static tests ran in GitHub Actions on the branch. They inspect source files; they are not manual browser sessions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -301,21 +301,23 @@ The following 16 static tests ran in GitHub Actions on the branch. They inspect 
 | T-12 | error handling | Inspect try/catch coverage and Escape handler | Optional APIs fail safely; mobile menu has keyboard close | Three catch blocks and Escape handler found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
 | T-13 | accessibility | Inspect localized accessible name for language controls | Language group has a translated accessible name | kk, ru and en label key and JS attribute update found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
 | T-14 | links / accessibility | Inspect explicit keyboard focus styling and referrer policy | Focus indicator exists and external links suppress referrer | Focus-visible rule and no-referrer attributes found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
-| T-15 | content / links | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-15 | content / links | Confirm no city label is published and project links point to their project folders | No city label; three source-specific project paths | City label removed; source-specific paths used | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-16 | localization | Check the skill/project tag keys exist in all locale dictionaries and have matching markup hooks | All tags have language entries | Tag translation keys and markup hooks found | PASS | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
+| T-17 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, Ubuntu 26.04, Python 3.15.2 |
 
 ### 7.3 Automated checks
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 15 passing tests and one expected deployment-related failure on the latest run |
+| GitHub Actions | `node --check` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 16 passing tests and one expected deployment-related failure on the latest run |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL |
 
 Latest recorded test summary:
 
 ```text
 Check JavaScript syntax: success
-Ran 16 tests
-15 tests passed
+Ran 17 tests
+16 tests passed
 1 failure: test_16_deployed_https_url_recorded
 Reason: no public HTTPS URL recorded in report.md §9.1
 ```
