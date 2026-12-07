@@ -412,13 +412,18 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-- CP5 has not been completed: no InfinityFree HTTPS URL, release tag or deployed screenshots exist.
-- The first prototype's exact initial prompt was not saved at generation time; it is not being reconstructed.
-- Six complete AI-evidence exchanges have not yet been recorded.
-- A classmate has not performed the required manual user test.
-- The author has not yet reviewed every Kazakh, Russian and English translation.
-- The official unmodified `tests/check_tsis.py` and `tests/validate_submission.py` are not yet present in this branch, so their official totals are not claimed here. Run them from the final branch before submission and list every remaining result in `submission.yml`.
+The first official run on commit `304ae67` reported `pass=17 fail=9 error=0`. After that run, the report traceability table and test categories were corrected: AC-01–AC-07 now map to executed test IDs with explicit PASS/FAIL results, and T-03/T-04 are categorized as language-switching tests while T-19 is recorded as a deployed-site FAIL. The official checker must be rerun on the latest commit to confirm these corrections.
 
+The remaining known items are:
+
+- **E1 / E2:** no real screenshots of the deployed site yet. Capture desktop, phone-width and all three language states only after the HTTPS website is live.
+- **A1:** six complete AI-evidence exchanges are not yet recorded. Only authentic prompts, complete responses and the author's own evaluations may be submitted; no exchanges are fabricated.
+- **L7:** the exact prompt used for the first prototype was not captured at generation time. It is not reconstructed or presented as an exact quote.
+- **L11:** the required classmate browser test has not been performed. Record what the classmate tried, found and what was corrected after the test.
+- **L14:** no InfinityFree HTTPS URL, final release tag, launch date or deployed-site check results exist yet.
+- **L15:** the 400–600-word reflection must be written by the author in their own words after the actual testing and launch.
+
+**Additional compliance risk:** the project used existing ChatGPT Go access, which is not a free plan. This is disclosed in `AI_USAGE.md`; it does not meet the brief's free-only tool-use condition. The author should not hide this mismatch.
 ## 10. Reflection
 
 Write your reflection below this line.
