@@ -138,6 +138,9 @@ The author supplied the official programme wording shown in the uploaded program
 
 The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position in Summer 2026. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
 
+
+**Author-confirmed personal content added on 2026-12-07:** The website now presents the author's current studies at KBTU in programme 6B06102 (ВТиПО), previous education at Gymnasium School No. 188 in Almaty, ICPC course and contest participation, KBTUOPEN and NUOPEN participation, and Work & Travel employment at Cedar Point in Summer 2026 in a Food & Beverage position. It also includes the author's interests in gaming, manhwa and anime; future interest in Data Science / Machine Learning; and short-term goal of completing the current semester with more than 70 points in every subject to qualify for a scholarship. The new Restaurant-serve-system repository is listed as a web-development project. The author should check every translated phrase and confirm every project contribution before launch.
+
 ### 3.2 Personal details
 
 **Decision:** `public`, `private` (behind real authentication) or `omitted`. These are proposed classifications and require the author's approval.
@@ -168,7 +171,7 @@ The author clarified that the ICPC reference should remain simply “ICPC”; th
 
 ### 3.4 Contact method
 
-**Not selected yet.** A link to an author-owned public professional profile (for example, GitHub or LinkedIn) is a proposed option because it avoids exposing a phone number, home address or private e-mail. The author must choose and verify the exact URL. The initial plan is not to collect visitor data and not to add a contact form or backend.
+The current site provides a link to the public GitHub profile `https://github.com/yrysbekshadi`. The author should verify this profile is theirs and approves its publication before launch. The page also includes a local-only message-draft helper: it validates text in the browser and does not transmit or store visitor messages on a server. No phone number, home address or private e-mail is exposed.
 
 ---
 
@@ -176,16 +179,20 @@ The author clarified that the ICPC reference should remain simply “ICPC”; th
 
 ### 4.1 Sitemap and wireframes
 
-The site is a one-page portfolio. The sitemap is intentionally shallow so visitors can reach all content without opening nested pages.
+The site is a one-page personal website. The sitemap is intentionally shallow so visitors can reach all content without opening nested pages.
 
 ```text
 Home
 ├── About
 ├── Education
+├── Activities & Work Experience
 ├── Skills
 ├── Projects
+├── Interests
+├── Goals
 ├── Process
 └── Contact
+    ├── Public GitHub profile link
     └── Local message-draft helper (no network submission)
 ```
 
@@ -207,8 +214,8 @@ Both diagrams are editable Mermaid source, not screenshots.
 
 | Area | Design |
 | --- | --- |
-| Page or component | One semantic HTML page with separate hero, about, education, skills, projects, process and contact sections; styles and scripts are kept in separate files |
-| Navigation | Hash links target stable section IDs; the mobile menu opens with a button, updates aria-expanded and closes after selecting a link or pressing Escape |
+| Page or component | One semantic HTML page with separate hero, about, education, activities, skills, projects, interests, goals, process and contact sections; styles, scripts and locale dictionaries are kept in separate files |
+| Navigation | Hash links target stable section IDs for About, Education, Activities, Skills, Projects, Interests, Goals and Contact; the mobile menu opens with a button, updates aria-expanded and closes after selecting a link or pressing Escape |
 | Language switching | Three buttons select kk, ru or en; a central locale dictionary updates visible strings, placeholders, accessible labels, page title, description and the document lang without changing the current hash |
 | Storage | localStorage stores only the selected language; read/write is optional and protected by try/catch; no visitor message is stored or sent |
 
@@ -414,12 +421,6 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 
 ## 10. Reflection
 
-**Pending — author must write 400–600 words in their own words, without the assistant.** Do not submit this section until it reflects what was actually built, checked and launched.
+Write your reflection below this line.
 
-
-### Personal-content update — 2026-12-07
-
-The author clarified that the website is a personal website, not only a developer portfolio. The content plan now includes current KBTU studies, previous education at Gymnasium School No. 188 in Almaty, programming activities (ICPC course and contest, KBTUOPEN and NUOPEN), work experience at Cedar Point in the United States, technology skills, personal interests (gaming, manhwa and anime), and future goals in Data Science / Machine Learning. The short-term academic goal is to complete the current semester with more than 70 points in each subject and qualify for a scholarship.
-
-The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
-
+**Pending — this section must be written by the author in 400–600 words, in the author's own words, without the assistant.**
