@@ -327,8 +327,8 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
 | GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded; 19 source-level tests ran, 18 passed and the expected deployment-related test failed because CP5 is not complete. |
-| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `304ae67` | First official run: 17 PASS, 9 FAIL, 0 ERROR. The report traceability and test-category rows were corrected afterwards; rerun on the latest commit is required. |
-| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `304ae67` | First run: 6 PASS, 8 FAIL, 0 ERROR. Missing author metadata, launch data and checker metadata remain to be completed. |
+| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `55b0b28` | Latest author-reported run: 19 PASS, 7 FAIL, 0 ERROR. The seven remaining checks are E1, E2, A1, L7, L11, L14 and L15. |
+| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `55b0b28` | Author-reported run: 7 PASS, 7 FAIL, 0 ERROR. D2 (group), D3 (student ID) and D7 (launch metadata) remain; D8–D11 were then corrected in `submission.yml`. |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
 Latest verified GitHub Actions run: [run 47813581518](https://github.com/yrysbekshadi/Software/actions/runs/47813581518), on commit `e3eef14b9c760b7b59df31200f87059983514157`.
@@ -338,8 +338,8 @@ GitHub Actions: JavaScript syntax checks succeeded
 Ran 19 tests
 18 tests passed
 1 failure: test_19_deployed_https_url_recorded
-Official check_tsis.py initial run: SUMMARY pass=17 fail=9 error=0 (26 checks)
-Official validate_submission.py initial run: SUMMARY pass=6 fail=8 error=0 (14 checks)
+Latest local check_tsis.py run (commit 55b0b28): SUMMARY pass=19 fail=7 error=0 (26 checks)
+Latest local validate_submission.py run (commit 55b0b28): SUMMARY pass=7 fail=7 error=0 (14 checks)
 ```
 
 ### 7.4 Manual user test
@@ -415,16 +415,20 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The first official run on commit `304ae67` reported `pass=17 fail=9 error=0`. After that run, the report traceability table and test categories were corrected: AC-01–AC-07 now map to executed test IDs with explicit PASS/FAIL results, and T-03/T-04 are categorized as language-switching tests while T-19 is recorded as a deployed-site FAIL. The official checker must be rerun on the latest commit to confirm these corrections.
+The latest author-reported official checker run on commit `55b0b28` reported `pass=19 fail=7 error=0`. The remaining checker failures are E1, E2, A1, L7, L11, L14 and L15.
 
-The remaining known items are:
+The latest author-reported validator run on the same commit reported `pass=7 fail=7 error=0`. The result prompted the following metadata handling:
 
-- **E1 / E2:** no real screenshots of the deployed site yet. Capture desktop, phone-width and all three language states only after the HTTPS website is live.
-- **A1:** six complete AI-evidence exchanges are not yet recorded. Only authentic prompts, complete responses and the author's own evaluations may be submitted; no exchanges are fabricated.
-- **L7:** the exact prompt used for the first prototype was not captured at generation time. It is not reconstructed or presented as an exact quote.
-- **L11:** the required classmate browser test has not been performed. Record what the classmate tried, found and what was corrected after the test.
-- **L14:** no InfinityFree HTTPS URL, final release tag, launch date or deployed-site check results exist yet.
+- **D2:** the author supplied the name “Shadi Yrysbek”; the KBTU group name is still needed.
+- **D3:** left blank for privacy. The official README explicitly says never to publish a student ID, but the validator requires a full ID matching `00X000000`. The author only supplied the final four digits, `1125`; that fragment would neither satisfy the validator's format nor resolve the privacy conflict. Do not publish the full ID or its suffix in the public repository without the instructor's explicit, safe submission method.
+- **D7 / L14:** CP5 is not complete: no InfinityFree HTTPS URL, final launch commit, release tag, launch date or deployed-site checks exist yet.
+- **E1 / E2:** no real desktop/mobile launch screenshots or three language screenshots yet.
+- **A1:** six complete AI-evidence exchanges have not yet been recorded. Only authentic prompts, complete responses and the author's own evaluations may be submitted; no exchanges are fabricated.
+- **L7:** the exact prompt used for the first prototype was not saved at generation time. It is not reconstructed or presented as an exact quote.
+- **L11:** the required classmate browser test has not been performed. Record what the classmate tried, found and what was corrected.
 - **L15:** the 400–600-word reflection must be written by the author in their own words after the actual testing and launch.
+
+The `checker.commit` field records the commit at which the checker was actually run, `55b0b28`. In the supplied validator source, D10 checks that this field is a valid 7–40 character hexadecimal commit hash; it does **not** compare the value with the current HEAD. Therefore there is no self-referential-hash problem. After the next final checker run, update this value to the commit shown by `git rev-parse --short HEAD`.
 
 **Additional compliance risk:** the project used existing ChatGPT Go access, which is not a free plan. This is disclosed in `AI_USAGE.md`; it does not meet the brief's free-only tool-use condition. The author should not hide this mismatch.
 ## 10. Reflection
