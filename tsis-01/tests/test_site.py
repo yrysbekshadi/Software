@@ -112,7 +112,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
             self.assertIn('referrerpolicy="no-referrer"', attrs)
 
     # Deployed-site check: expected to fail until CP5 hosting is completed.
-    def test_13_deployed_https_url_recorded(self):
+    def test_15_deployed_https_url_recorded(self):
         if "### 9.1" not in REPORT or "### 9.2" not in REPORT:
             self.fail("Launch record headings are incomplete")
         section = REPORT.split("### 9.1", 1)[1].split("### 9.2", 1)[0]
