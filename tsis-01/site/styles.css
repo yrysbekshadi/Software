@@ -2,3 +2,25 @@
 
 /* Visible keyboard focus for links, buttons and form controls. */
 :focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:2px}
+
+/* Personal-site sections added for education, activities, interests and goals. */
+.header nav{gap:15px}
+.education-timeline{display:grid;gap:14px}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.activity-grid article,.goal-grid article{padding:24px;border:1px solid var(--line);background:var(--panel)}
+.activity-no,.goal-grid small{font:11px var(--mono);letter-spacing:.1em;color:var(--lime)}
+.activity-grid h3{font-size:22px;margin:22px 0 8px}
+.activity-grid p,.goal-grid p,.interest-copy{color:var(--muted)}
+.skill-grid{grid-template-columns:repeat(4,1fr)}
+.restaurant-art{background:linear-gradient(135deg,#263b35,#121c1b);color:var(--lime);font:12px var(--mono);letter-spacing:.14em;gap:18px}
+.restaurant-art span{border:1px solid #72928a;padding:13px 18px}
+.restaurant-art b{font-size:10px;color:var(--cyan)}
+.restaurant-art i{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:10px}
+.interest-copy{max-width:760px;font-size:20px}
+.interest-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.interest-tags span{padding:8px 16px;border:1px solid var(--line);border-radius:30px;color:var(--lime)}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.goal-grid h3{font-size:30px;margin:18px 0 8px}
+.goal-grid p{margin:0}
+@media(max-width:900px){.header nav{gap:10px}.skill-grid{grid-template-columns:1fr 1fr}.activity-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.header nav{gap:0}.skill-grid,.activity-grid,.goal-grid{grid-template-columns:1fr}}
