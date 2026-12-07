@@ -136,7 +136,7 @@ The source contains three locale dictionaries. The author supplied the school, c
 
 The author supplied the official programme wording shown in the uploaded programme images: **6B06102 — Есептеу техникасы және бағдарламалық қамтамасыз ету** in Kazakh and **6B06102 — Вычислительная техника и программное обеспечение (ВТиПО)** in Russian. The English website uses a translation of that title, not a separate official English title.
 
-The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
+The author clarified that the ICPC reference should remain simply “ICPC”; the site states that the author completed an ICPC course and participated in an ICPC contest. The Cedar Point entry is described as Work & Travel experience in a Food & Beverage position in Summer 2026. Restaurant-serve-system is included as a web-development project, with its public GitHub repository link. The author did not request detailed claims about their individual tasks on that project, so no additional contribution claims have been added.
 
 ### 3.2 Personal details
 
