@@ -98,6 +98,19 @@ class PortfolioAcceptanceTests(unittest.TestCase):
         self.assertIn('document.addEventListener("keydown"', APP)
         self.assertIn('event.key === "Escape"', APP)
 
+    def test_13_language_group_has_localized_accessible_name(self):
+        self.assertIn('data-i18n-aria="languageLabel"', HTML)
+        self.assertIn('data-i18n-aria', APP)
+        for translation in ("Тіл", "Язык", "Language"):
+            self.assertIn('languageLabel:"' + translation + '"', LOCALES)
+
+    def test_14_keyboard_focus_and_referrer_policy_are_explicit(self):
+        self.assertIn(':focus-visible{outline:3px solid var(--orange)', CSS)
+        links = re.findall(r'<a\\b([^>]*href="https?://[^"]+"[^>]*)>', HTML, re.I)
+        self.assertTrue(links)
+        for attrs in links:
+            self.assertIn('referrerpolicy="no-referrer"', attrs)
+
     # Deployed-site check: expected to fail until CP5 hosting is completed.
     def test_13_deployed_https_url_recorded(self):
         if "### 9.1" not in REPORT or "### 9.2" not in REPORT:

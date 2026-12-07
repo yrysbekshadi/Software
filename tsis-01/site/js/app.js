@@ -34,6 +34,10 @@
       const key = node.dataset.i18n;
       if (Object.prototype.hasOwnProperty.call(t, key)) node.textContent = t[key];
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+      const key = node.dataset.i18nAria;
+      if (Object.prototype.hasOwnProperty.call(t, key)) node.setAttribute("aria-label", t[key]);
+    });
     document.querySelectorAll("[data-placeholder]").forEach((node) => {
       const key = node.dataset.placeholder;
       if (Object.prototype.hasOwnProperty.call(t, key)) node.placeholder = t[key];
