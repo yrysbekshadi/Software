@@ -346,7 +346,13 @@ Latest local validate_submission.py run (commit 55b0b28): SUMMARY pass=7 fail=7 
 
 ### 7.4 Manual user test
 
-**Not yet performed.** No classmate has tested the site in a browser, so there are no user findings or user-driven corrections to claim. This is a remaining CP4 task.
+Two classmates (friends) reviewed the deployed personal website and provided feedback.
+
+| Tester (role) | What they tried | What they found | Correction / decision |
+|---|---|---|---|
+| Classmate 1 (friend) | Reviewed the website, project cards, GitHub repository links and Contact section. | The website is very good and simple to use. The colour palette is ideal and pleasant to look at. The tester liked the GitHub repository links for each project and appreciated the feedback feature. | No functional issues were reported. No code changes were needed based on this feedback. |
+| Classmate 2 (friend) | Reviewed the website layout, section headings, information and Contact feature. | The website looks attractive at first glance. The colour palette is pleasant to the eyes, and it contains the main information a potential employer would want to know. The tester also liked the option to submit an idea through the Contact feature. The numbered section labels, such as "02 / EDUCATION", remain in English. | The English numbered labels are an intentional design choice. They provide a consistent visual style across all language versions, while the main section headings and content are translated. The feedback was reviewed, but no code change was considered necessary.
+
 
 ### 7.5 Security and dependability
 
