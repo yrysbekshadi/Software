@@ -117,7 +117,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
         self.assertIn('data-i18n="heroMeta"', HTML)
         self.assertIn("Software/tree/sis-04/sis-04/app", HTML)
         self.assertIn("Software/tree/sis-05/sis-05/project", HTML)
-        self.assertIn("Data-Mining/tree/part3/notebooks/airline_satisfaction.ipynb", HTML)
+        self.assertIn("Data-Mining/blob/part3/notebooks/airline_satisfaction.ipynb", HTML)
 
     def test_16_tag_labels_have_all_three_locale_keys(self):
         for key in ("tagTesting", "tagValidation", "tagTests", "tagDataMining", "tagVisualisation"):
