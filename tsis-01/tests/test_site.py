@@ -107,6 +107,7 @@ class PersonalWebsiteTests(unittest.TestCase):
             self.assertIn(text, HTML + LOCALES)
 
     def test_18_git_and_github_are_separate_skills(self):
+        self.assertIn("<span>C++</span><span>Java</span><span>Python</span>", HTML)
         self.assertIn("<span>Git</span><span>GitHub</span>", HTML)
         self.assertIn("<span>SQL</span>", HTML)
         self.assertNotIn("<span>MySQL</span>", HTML)
