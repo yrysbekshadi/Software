@@ -1,7 +1,7 @@
 # Instructions for AI coding agents
 
 ## Scope
-Maintain this static personal portfolio. Keep content truthful, private-by-default and complete in Kazakh (`kk`), Russian (`ru`) and English (`en`). Do not invent personal facts, achievements, education details or project contributions.
+Maintain this static personal website. Keep content truthful, private-by-default and complete in Kazakh (`kk`), Russian (`ru`) and English (`en`). Do not invent personal facts, achievements, education details or project contributions.
 
 ## Commands
 - Local preview: `python -m http.server 8000` from this directory.
