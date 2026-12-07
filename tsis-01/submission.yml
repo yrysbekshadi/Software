@@ -33,7 +33,7 @@ checker:
   pass: 19
   fail: 7
   error: 0
-  commit: 55b0b28
+  commit: 564429d
   known_fails: [A1, E1, E2, L7, L11, L14, L15]
 
 review_findings:
