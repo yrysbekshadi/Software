@@ -423,5 +423,3 @@ The author clarified that the website is a personal website, not only a develope
 
 The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
 
-
-Cedar Point employment period confirmed by the author: **Summer 2026** (Work & Travel, Food & Beverage).
