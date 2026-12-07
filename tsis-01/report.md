@@ -319,10 +319,10 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded. Run 47810815898 completed with 18 passing tests and one deployment-related failure on commit `e12a6c42d5bc28fd017f3ba4000bcb6279e8df7b`. |
+| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded. Latest verified run 47811429441 completed with 18 passing tests and one deployment-related failure on commit `4741f558a59bc6bfef2729008031b3f895f66eee`. |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
-Latest verified run: [GitHub Actions run 47810815898](https://github.com/yrysbekshadi/Software/actions/runs/47810815898).
+Latest verified run: [GitHub Actions run 47811429441](https://github.com/yrysbekshadi/Software/actions/runs/47811429441).
 
 ```text
 Check JavaScript syntax: success
@@ -422,3 +422,6 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 The author clarified that the website is a personal website, not only a developer portfolio. The content plan now includes current KBTU studies, previous education at Gymnasium School No. 188 in Almaty, programming activities (ICPC course and contest, KBTUOPEN and NUOPEN), work experience at Cedar Point in the United States, technology skills, personal interests (gaming, manhwa and anime), and future goals in Data Science / Machine Learning. The short-term academic goal is to complete the current semester with more than 70 points in each subject and qualify for a scholarship.
 
 The skills list distinguishes Git from GitHub and lists SQL as the database query language rather than presenting SQL, MySQL and PostgreSQL as equivalent technologies. The author has not provided a LinkedIn URL or a personal photograph, so neither is invented or included. Project contribution details remain subject to author verification.
+
+
+Cedar Point employment period confirmed by the author: **Summer 2026** (Work & Travel, Food & Beverage).
