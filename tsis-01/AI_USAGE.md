@@ -18,7 +18,7 @@ This file records AI assistance used for the current branch work. It must be upd
 ## What AI generated or changed
 
 - A first HTML/CSS prototype preserved under `site/first-output/`.
-- A second, responsive single-page portfolio in HTML5, CSS3 and vanilla JavaScript.
+- A responsive personal website in HTML5, CSS3 and vanilla JavaScript, expanded to cover education, competitions, work experience, interests, goals and projects.
 - The three locale dictionaries and translated interface text in `site/js/locales.js`.
 - A desktop and mobile wireframe in SVG and two editable Mermaid diagram sources.
 - Source-level acceptance tests, a GitHub Actions workflow, and report/disclosure drafts.
