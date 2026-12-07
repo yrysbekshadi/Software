@@ -3,7 +3,7 @@ schema: 1
 assignment: "tsis-01"
 
 student:
-  name:
+  name: "Shadi Yrysbek"
   student_id:
   group:
   github: yrysbekshadi
@@ -30,11 +30,11 @@ counts:
   exchanges: 0
 
 checker:
-  pass:
-  fail:
-  error:
-  commit:
-  known_fails: []
+  pass: 19
+  fail: 7
+  error: 0
+  commit: 55b0b28
+  known_fails: [A1, E1, E2, L7, L11, L14, L15]
 
 review_findings:
   - "NFR-03 / site/styles.css: accepted visible :focus-visible outline for keyboard navigation; present in commit 13f8dba8."
