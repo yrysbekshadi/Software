@@ -79,7 +79,7 @@ class PortfolioAcceptanceTests(unittest.TestCase):
         self.assertIn('for="topic"', HTML)
         self.assertIn('for="details"', HTML)
         self.assertIn('role="alert" aria-live="polite"', HTML)
-        self.assertIn('aria-live="status"', HTML)
+        self.assertIn('role="status" aria-live="polite"', HTML)
 
     def test_10_menu_has_accessible_state_and_focus_is_not_removed(self):
         self.assertIn('aria-expanded="false"', HTML)
