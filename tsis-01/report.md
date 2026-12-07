@@ -16,7 +16,7 @@
 | Assistant | ChatGPT |
 | Exact model | GPT-6 |
 | Stack | Static HTML5, CSS3 and vanilla JavaScript; no framework, package manager or build step |
-| Languages | Kazakh (\`kk\`), Russian (\`ru\`) and English (\`en\`) |
+| Languages | Kazakh (`kk`), Russian (`ru`) and English (`en`) |
 | Hosting | Planned: free InfinityFree subdomain over HTTPS; account, subdomain and SSL are not yet configured |
 
 ## 2. Task 1 — requirements baseline and Agile plan
@@ -170,7 +170,7 @@ The rows below are proposed content items. Language content does not exist yet; 
 
 The site is a one-page portfolio. The sitemap is intentionally shallow so visitors can reach all content without opening nested pages.
 
-\`\`\`text
+```text
 Home
 ├── About
 ├── Education
@@ -179,19 +179,19 @@ Home
 ├── Process
 └── Contact
     └── Local message-draft helper (no network submission)
-\`\`\`
+```
 
 | View | Wireframe |
 | --- | --- |
-| Desktop | \`design/wireframe-desktop.svg\` — header, split hero, profile/skills columns, project cards and contact panel |
-| Mobile | \`design/wireframe-mobile.svg\` — compact header, stacked sections, single-column project cards and contact panel |
+| Desktop | `design/wireframe-desktop.svg` — header, split hero, profile/skills columns, project cards and contact panel |
+| Mobile | `design/wireframe-mobile.svg` — compact header, stacked sections, single-column project cards and contact panel |
 
 ### 4.2 Editable diagrams
 
 | Diagram | Type | Source file |
 | --- | --- | --- |
-| Behaviour | Sequence diagram showing visitor, page, locale dictionary and local storage interactions | \`design/use-case.mmd\` |
-| Structure | Class diagram showing page controller, locale dictionary, navigation, draft builder and preference store | \`design/component-diagram.mmd\` |
+| Behaviour | Sequence diagram showing visitor, page, locale dictionary and local storage interactions | `design/use-case.mmd` |
+| Structure | Class diagram showing page controller, locale dictionary, navigation, draft builder and preference store | `design/component-diagram.mmd` |
 
 Both diagrams are editable Mermaid source, not screenshots.
 
@@ -222,11 +222,11 @@ Both diagrams are editable Mermaid source, not screenshots.
 
 ### 5.1 The first version
 
-The first usable prototype is preserved unchanged in \`site/first-output/\`.
+The first usable prototype is preserved unchanged in `site/first-output/`.
 
-**First output committed unchanged:** \`f69cc5d084338e071e2c4160e4ec25cf61309250\`
+**First output committed unchanged:** `f69cc5d084338e071e2c4160e4ec25cf61309250`
 
-The later three-language implementation is in the main \`site/\` folder; its initial implementation commit is \`3e5e32a588727f79cffff3a1a9a0d5afefb59383\`.
+The later three-language implementation is in the main `site/` folder; its initial implementation commit is `3e5e32a588727f79cffff3a1a9a0d5afefb59383`.
 
 **Exact initial prompt:** the prompt used to generate the first usable output was not captured at generation time. It is not reconstructed or presented as an exact quote. This is a known evidence gap and will remain a FAIL unless the original prompt is found.
 
@@ -235,7 +235,7 @@ The later three-language implementation is in the main \`site/\` folder; its ini
 | Area | Inspection result |
 | --- | --- |
 | Unused code | The released page has no external imports or framework bundles; the initial prototype is kept separately for comparison and is not loaded by the released page |
-| Placeholder | No \`Lorem ipsum\` or \`John Doe\` placeholder remains in the released page; generic biography text still requires author approval |
+| Placeholder | No `Lorem ipsum` or `John Doe` placeholder remains in the released page; generic biography text still requires author approval |
 | Fabricated claims | No awards, employment history or unverified achievement claims are included; project descriptions are labelled as coursework/team work and require the author to verify titles, links and personal contribution before launch |
 | Exposed secrets | No credentials, API keys or hosting tokens are intentionally included in the website source; the website uses no secret-bearing service |
 | Unnecessary packages | No package.json, node_modules, external runtime package or build dependency is used |
@@ -262,14 +262,14 @@ The later three-language implementation is in the main \`site/\` folder; its ini
 | --- | --- |
 | How I reviewed | The three dictionaries have matching keys, but the author has not yet reviewed every translation; human review remains pending and no author approval is claimed |
 | How the switch works | The visitor selects KZ, RU or EN; the script updates the current page in place and leaves the current section hash unchanged |
-| lang | The script sets \`document.documentElement.lang\` to \`kk\`, \`ru\` or \`en\` whenever the visitor changes language |
+| lang | The script sets `document.documentElement.lang` to `kk`, `ru` or `en` whenever the visitor changes language |
 | UTF-8 | The document declares UTF-8 and source files are saved as UTF-8; live rendering of Kazakh and Cyrillic characters on the deployed site is still pending |
 
 ## 7. Task 6 — testing, security and quality
 
 ### 7.1 Traceability
 
-The test IDs refer to the static source checks in \`tests/test_site.py\`. A PASS here means the listed source-level assertion passed; it does not prove browser behaviour or a deployed-site check.
+The test IDs refer to the static source checks in `tests/test_site.py`. A PASS here means the listed source-level assertion passed; it does not prove browser behaviour or a deployed-site check.
 
 | Acceptance criterion | What is traced | Test(s) | Result |
 | --- | --- | --- | --- |
@@ -307,18 +307,18 @@ The following 15 static tests ran in GitHub Actions on the branch. They inspect 
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | \`node --check\` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 14 passing tests and one expected deployment-related failure on the latest run |
-| Static acceptance suite | \`python -m unittest discover -s tsis-01/tests -p "test_site.py" -v\` | Source-level checks only; does not open a browser or the public URL |
+| GitHub Actions | `node --check` for both JavaScript files, followed by the 15 static Python tests | JavaScript syntax step completed successfully; Python suite reports 14 passing tests and one expected deployment-related failure on the latest run |
+| Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL |
 
 Latest recorded test summary:
 
-\`\`\`text
+```text
 Check JavaScript syntax: success
 Ran 15 tests
 14 tests passed
 1 failure: test_15_deployed_https_url_recorded
 Reason: no public HTTPS URL recorded in report.md §9.1
-\`\`\`
+```
 
 ### 7.4 Manual user test
 
@@ -333,7 +333,7 @@ Reason: no public HTTPS URL recorded in report.md §9.1
 | secret handling | PASS — source inspection | The static site has no keys, tokens or credentials by design; do not add hosting credentials to the repository |
 | authentication | none | There is no login, protected content or account data; no authentication is needed for this public static portfolio |
 | graceful failure | PASS — source-level | localStorage and clipboard calls are wrapped in try/catch; form validation displays a local error; manual fault injection remains pending |
-| backup | PASS — repository history | Work is committed to the separate \`tsis-01\` branch and pull request; no external backup copy has been made yet |
+| backup | PASS — repository history | Work is committed to the separate `tsis-01` branch and pull request; no external backup copy has been made yet |
 
 ## 8. Task 7 — repository, AI workflow and agentic review
 
@@ -342,29 +342,29 @@ Reason: no public HTTPS URL recorded in report.md §9.1
 | Context item | Supplied to / considered by the review |
 | --- | --- |
 | Requirements | FR-01–FR-10, NFR-01–NFR-07 and AC-01–AC-07 from this report |
-| Repository map | \`site/index.html\`, \`site/styles.css\`, \`site/js/locales.js\`, \`site/js/app.js\`, \`design/\`, \`tests/test_site.py\` |
+| Repository map | `site/index.html`, `site/styles.css`, `site/js/locales.js`, `site/js/app.js`, `design/`, `tests/test_site.py` |
 | Constraints | No private data, no secrets, no visitor analytics, no paid hosting, no server submission; static source must stay under 25 MB and deploy to InfinityFree |
-| Relevant files | The five source/test files listed above, plus \`site/README.md\` and \`site/AGENTS.md\` |
+| Relevant files | The five source/test files listed above, plus `site/README.md` and `site/AGENTS.md` |
 
 ### 8.2 Agentic review prompt
 
 The following review prompt was used to structure the source inspection:
 
-\`\`\`text
+```text
 Review the current multilingual personal portfolio against requirements FR-01 through FR-10 and acceptance criteria AC-01 through AC-07. Inspect the actual HTML, CSS, locale dictionary, JavaScript and tests for security, accessibility, responsiveness, privacy and maintainability. Report only findings supported by the source, recommend small verifiable changes, and do not invent personal facts or propose unnecessary data collection.
-\`\`\`
+```
 
 ### 8.3 Suggestions and decisions
 
 | # | Requirement / file | Decision | Suggestion and evidence | Reason |
 | --- | --- | --- | --- | --- |
-| 1 | NFR-03, \`site/styles.css\` | accepted | Add a visible \`:focus-visible\` outline for keyboard users; the style is now present at the end of the stylesheet | Makes keyboard focus easier to locate without changing pointer interaction |
-| 2 | NFR-03, \`site/index.html\`, \`site/js/app.js\`, \`site/js/locales.js\` | accepted | Localize the language selector's accessible name using \`data-i18n-aria\`; all three locale dictionaries now include \`languageLabel\` | Prevents the control group from remaining English-only when the page language changes |
-| 3 | NFR-05, \`site/index.html\` | accepted | Add \`referrerpolicy="no-referrer"\` to external links opened in a new tab | Reduces referrer information shared with external destinations |
+| 1 | NFR-03, `site/styles.css` | accepted | Add a visible `:focus-visible` outline for keyboard users; the style is now present at the end of the stylesheet | Makes keyboard focus easier to locate without changing pointer interaction |
+| 2 | NFR-03, `site/index.html`, `site/js/app.js`, `site/js/locales.js` | accepted | Localize the language selector's accessible name using `data-i18n-aria`; all three locale dictionaries now include `languageLabel` | Prevents the control group from remaining English-only when the page language changes |
+| 3 | NFR-05, `site/index.html` | accepted | Add `referrerpolicy="no-referrer"` to external links opened in a new tab | Reduces referrer information shared with external destinations |
 | 4 | FR-08, contact helper | corrected | A server-backed contact form was narrowed to a local-only message draft with copy action | A live backend would add collection, hosting and secret-management requirements; the corrected design provides a contact aid without transmitting visitor text |
 | 5 | NFR-04, site analytics | rejected | Do not add analytics or visitor tracking | No requirement needs tracking, and it would introduce avoidable privacy and disclosure work |
 
-The changes for accepted suggestions are in commit \`13f8dba8f47fa039be37eddaa9d8cdac5f6315db\`. The corrected and rejected decisions are design choices; they do not claim that a backend or analytics service was implemented.
+The changes for accepted suggestions are in commit `13f8dba8f47fa039be37eddaa9d8cdac5f6315db`. The corrected and rejected decisions are design choices; they do not claim that a backend or analytics service was implemented.
 
 ## 9. Task 8 — deployment and launch
 
@@ -374,7 +374,7 @@ The changes for accepted suggestions are in commit \`13f8dba8f47fa039be37eddaa9d
 | --- | --- |
 | Public URL | Pending — no public URL has been created |
 | Final commit | Pending — source changes are not a release build |
-| Release tag | Pending — \`tsis-01-release\` will be created only after a real launch |
+| Release tag | Pending — `tsis-01-release` will be created only after a real launch |
 | Launch date | Pending — not launched |
 | Hosting limitations | InfinityFree account, free subdomain and free SSL certificate have not yet been configured |
 | Known limitations | Translation review, classmate test, official checker run, deployed browser checks, screenshots and author reflection remain incomplete |
@@ -398,7 +398,7 @@ No public site is deployed yet. These results are therefore FAIL, not PASS, unti
 - Six complete AI-evidence exchanges have not yet been recorded.
 - A classmate has not performed the required manual user test.
 - The author has not yet reviewed every Kazakh, Russian and English translation.
-- The official unmodified \`tests/check_tsis.py\` and \`tests/validate_submission.py\` are not yet present in this branch, so their official totals are not claimed here. Run them from the final branch before submission and list every remaining result in \`submission.yml\`.
+- The official unmodified `tests/check_tsis.py` and `tests/validate_submission.py` are not yet present in this branch, so their official totals are not claimed here. Run them from the final branch before submission and list every remaining result in `submission.yml`.
 
 ## 10. Reflection
 
