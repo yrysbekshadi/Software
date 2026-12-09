@@ -33,7 +33,7 @@ checker:
   pass: 26
   fail: 0
   error: 0
-  commit: "c4e5746"
+  commit: "c0d0040"
   known_fails: []
 
 review_findings:

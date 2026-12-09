@@ -373,8 +373,8 @@ The following 19 static tests ran in GitHub Actions on the branch before the CP5
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
 | GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded; 19 source-level tests ran, 18 passed and one deployment-related test failed in the pre-launch run because CP5 had not yet been completed. The deployment was completed afterward; see §9.1–9.2. |
-| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `c4e5746` | `SUMMARY pass=26 fail=0 error=0 (26 checks)`. |
-| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `c4e5746` | `SUMMARY pass=14 fail=0 error=0 (14 checks)`. |
+| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `c0d0040` | `SUMMARY pass=26 fail=0 error=0 (26 checks)`. |
+| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `c0d0040` | `SUMMARY pass=14 fail=0 error=0 (14 checks)`. |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
 Latest verified GitHub Actions run: [run 47813581518](https://github.com/yrysbekshadi/Software/actions/runs/47813581518), on commit `e3eef14b9c760b7b59df31200f87059983514157`.
