@@ -109,7 +109,7 @@ At least 6 non-functional requirements; all seven quality areas are covered:
 | CP1 Requirements | 2026-12-06 | 491171f29591aace35a2ebdcbe347c2606366748 | Asked for help starting TSIS #01 and confirmed this repository | Added a proposed requirements baseline, FR/NFR, user stories, Given/When/Then criteria, two-iteration backlog and initial content/privacy inventory. Author review and rewrite remain required. |
 | CP2 Design | 2026-12-07 | f822608041fbec392da36bd7b3f3fe0f20b84e1d | Asked for the design checkpoint artefacts | Added desktop and mobile wireframe SVGs, a sequence diagram and a class diagram as editable Mermaid sources. |
 | CP3 Prototype | 2026-12-07 | 3e5e32a588727f79cffff3a1a9a0d5afefb59383 | Asked to start the website implementation | Preserved the initial static prototype separately (first-output commit f69cc5d084338e071e2c4160e4ec25cf61309250); added the responsive three-language portfolio and local-only message-draft helper. |
-| CP4 Quality | 2026-12-07 | 26e93d413d0ffc12581aa9fcbe165832d301990a | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Latest check run result is recorded in §7.2 after completion. Manual user test, translation review and the official checker remain pending. |
+| CP4 Quality | 2026-12-07 | 26e93d413d0ffc12581aa9fcbe165832d301990a | Asked for tests and quality improvements | Added 15 static acceptance checks, GitHub Actions syntax and test steps, explicit keyboard focus, localized accessible language label and no-referrer policy. Two classmate reviews are recorded in §7.4; final human translation review remains pending. The latest official checker run passed all 26 checks. |
 | CP5 Launch | 2026-12-07 | d151a2a046a99eb1e90cb161afef1eb903c0c655 | Asked for help verifying the deployment | Published the website on InfinityFree over HTTPS, removed the publication disclaimer, added desktop/mobile and three-language screenshots, and prepared release tag tsis-01-v1.0.1. |
 
 ---
@@ -245,7 +245,51 @@ The first usable prototype is preserved unchanged in `site/first-output/`.
 
 The later three-language implementation is in the main `site/` folder; its initial implementation commit is `3e5e32a588727f79cffff3a1a9a0d5afefb59383`.
 
-**Exact initial prompt:** the prompt used to generate the first usable output was not captured at generation time. It is not reconstructed or presented as an exact quote. This is a known evidence gap and will remain a FAIL unless the original prompt is found.
+**Exact initial prompt:** 
+```text
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:
+requirements, design, coding, testing, review and launch as one traceable process.
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.
+A website without verifiable engineering evidence is incomplete. The report is Markdown in
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+
+BOUNDARIES
+   Truthful content, only what you want public. Never publish your student ID (not in the
+   subdomain either), home address, phone number, grades or documents. Permission before
+   publishing anyone else. Buy nothing: free hosting, free subdomain, free tokens.
+   "Do not copy! Both authors of Identical/very similar personal websites will be failed
+   from course." (course policy)
+
+CHECKPOINTS (in this order; push each when it is ready; advice: message me in Teams with your PR link)
+   CP1 requirements: open the PR; report sections 2-3
+   CP2 design: sitemap, wireframes, two UML diagrams as source (section 4)
+   CP3 prototype: first version in site/, the first prompt and output (section 5)
+   CP4 quality: translations, traceability, 12+ tests, agentic review (6-8)
+   CP5 launch: HTTPS URL, tag, deployed checks, reflection (9-10). THE DEADLINE, 11 Dec.
+
+TASKS (README sections 5-12)
+1. Requirements & Agile plan 5. Three-language experience
+2. Content, privacy & ethics 6. Testing, security & quality
+3. Design & UML 7. Repository, AI workflow & agentic review
+4. Vibe-coded implementation 8. Deployment, launch & reflection (400-600 words)
+Run python tests/check_tsis.py, fill submission.yml, run python tests/validate_submission.py.
+
+DELIVERABLE
+   Branch: tsis-01
+   Folder: tsis-01/ at the top of your se-practice repository
+   Files: report.md, ai-evidence.md, AI_USAGE.md, submission.yml, site/, design/,
+             evidence/, tests/
+   Commits: one or more per checkpoint, "tsis-01: CP<n> ...", authored by you
+   PR title: TSIS 01 - Personal Website (the public URL in the description's first line)
+   Leave the PR OPEN until it is graded. Do not merge it. No credentials anywhere.
+   Мне нужно сделать личный сайт обо мне для TSIS.
+   ```
+
+   **Attachments provided with the initial prompt:**
+- `TSIS_01_Handout.docx` — assignment handout.
+- `TSIS_01.zip` — assignment archive containing README.md, templates and official checkers.
 
 ### 5.2 Clean-up of the generated code
 
@@ -300,7 +344,7 @@ The test IDs refer to the 19 static source checks in `tests/test_site.py`. A PAS
 
 ### 7.2 Executed tests
 
-The following 19 static tests ran in GitHub Actions on the branch. They inspect source files; they are not manual browser sessions.
+The following 19 static tests ran in GitHub Actions on the branch before the CP5 deployment was completed. They inspect source files; they are not manual browser sessions. The T-19 failure below is historical for that pre-launch run; the website was deployed later, as recorded in §9.1–9.2.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -322,26 +366,26 @@ The following 19 static tests ran in GitHub Actions on the branch. They inspect 
 | T-16 | personal content | Check education and activities contain author-provided details | KBTU, School No. 188, ICPC, KBTUOPEN, NUOPEN and Cedar Point appear | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-17 | personal content | Check interests and career goals | Manhwa, anime, Data Science and Machine Learning are present | All expected strings found in HTML/locales | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
 | T-18 | skills | Check C++, Java, Python, SQL, Git and GitHub; ensure SQL variants are not duplicated as separate skills | Required skills are grouped correctly | C++, Java, Python, SQL, Git and GitHub found; MySQL/PostgreSQL omitted from the short list | PASS | GitHub Actions, ubuntu-latest, Python 3.15.2 |
-| T-19 | deployed-site | Read §9.1 launch record and search for a public HTTPS URL | A deployed HTTPS URL is recorded | No public HTTPS URL exists because InfinityFree deployment is not completed | FAIL | GitHub Actions, ubuntu-latest, Python 3.15.2 |
+| T-19 | deployed-site | Check the launch record for a public HTTPS URL during the pre-launch run | A deployed HTTPS URL is recorded | No public HTTPS URL had been recorded at that time because CP5 was not yet complete. The site was deployed later; the completed checks are documented in §9.1–9.2. | FAIL | GitHub Actions, ubuntu-latest, Python 3.15.2 (pre-launch run) |
 
 ### 7.3 Automated checks
 
 | Tool | Command / scope | Observed output |
 | --- | --- | --- |
-| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded; 19 source-level tests ran, 18 passed and the expected deployment-related test failed because CP5 is not complete. |
-| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `55b0b28` | Latest author-reported run: 19 PASS, 7 FAIL, 0 ERROR. The seven remaining checks are E1, E2, A1, L7, L11, L14 and L15. |
-| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `55b0b28` | Author-reported run: 7 PASS, 7 FAIL, 0 ERROR. D2 (group), D3 (student ID) and D7 (launch metadata) remain; D8–D11 were then corrected in `submission.yml`. |
+| GitHub Actions | `node --check tsis-01/site/js/app.js` and `node --check tsis-01/site/js/locales.js`, followed by the 19 static Python tests | JavaScript syntax checks succeeded; 19 source-level tests ran, 18 passed and one deployment-related test failed in the pre-launch run because CP5 had not yet been completed. The deployment was completed afterward; see §9.1–9.2. |
+| Official assignment checker | `python tests/check_tsis.py`, run locally from `tsis-01/` at commit `c4e5746` | `SUMMARY pass=26 fail=0 error=0 (26 checks)`. |
+| Official submission validator | `python tests/validate_submission.py`, run locally from `tsis-01/` at commit `c4e5746` | `SUMMARY pass=14 fail=0 error=0 (14 checks)`. |
 | Static acceptance suite | `python -m unittest discover -s tsis-01/tests -p "test_site.py" -v` | Source-level checks only; does not open a browser or the public URL. |
 
 Latest verified GitHub Actions run: [run 47813581518](https://github.com/yrysbekshadi/Software/actions/runs/47813581518), on commit `e3eef14b9c760b7b59df31200f87059983514157`.
 
 ```text
-GitHub Actions: JavaScript syntax checks succeeded
+GitHub Actions (pre-launch run): JavaScript syntax checks succeeded
 Ran 19 tests
 18 tests passed
-1 failure: test_19_deployed_https_url_recorded
-Latest local check_tsis.py run (commit 55b0b28): SUMMARY pass=19 fail=7 error=0 (26 checks)
-Latest local validate_submission.py run (commit 55b0b28): SUMMARY pass=7 fail=7 error=0 (14 checks)
+1 historical failure: test_19_deployed_https_url_recorded
+Latest local check_tsis.py run (commit c4e5746): SUMMARY pass=26 fail=0 error=0 (26 checks)
+Latest local validate_submission.py run (commit c4e5746): SUMMARY pass=14 fail=0 error=0 (14 checks)
 ```
 
 ### 7.4 Manual user test
@@ -407,7 +451,7 @@ The changes for accepted suggestions are in commit `13f8dba8f47fa039be37eddaa9d8
 | Release tag | `tsis-01-v1.0.1` |
 | Launch date | 2026-12-07 |
 | Hosting limitations | Free InfinityFree hosting and subdomain; static HTML, CSS and JavaScript; no backend or database. |
-| Known limitations | Classmate testing and final human translation review remain pending. Student ID is intentionally omitted for privacy. |
+| Known limitations | Final human translation review remains pending. Two classmate reviews are recorded in §7.4. The student ID is included in `submission.yml` following clarification with the instructor, but is excluded from the website source and public URL. |
 
 ### 9.2 Checks on the deployed site
 
@@ -425,50 +469,30 @@ were performed against the deployed version.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The latest official checker run on commit `d151a2a`
-reported `pass=22 fail=4 error=0`.
+The latest official checker run using `python tests/check_tsis.py` at commit `c4e5746` reported `pass=26 fail=0 error=0` (26 checks).
 
-The remaining checker failures are A1, L7, L11 and L15.
+The latest submission validator run using `python tests/validate_submission.py` at the same commit reported `pass=14 fail=0 error=0` (14 checks).
 
-The latest submission validator run before updating
-the checker metadata reported `pass=11 fail=3 error=0`.
-D9 and D11 were caused by outdated checker values
-and are being corrected.
+No FAIL or ERROR remains in either official validation tool.
 
-- **D3:** Student ID is intentionally left blank for
-  privacy. The official README prohibits publishing
-  student IDs, while the validator requires a full ID.
-  No full or partial ID is included in the public
-  repository. A private submission alternative
-  should be requested from the instructor.
+The student ID is recorded in `submission.yml` following prior clarification with the instructor. It is not included in the website source or public website URL. The W3 privacy check confirms that no student ID or phone number was found in `site/` or the public URL.
 
-- **A1:** Six complete AI evidence exchanges have
-  not been recorded. No exchanges are fabricated.
-
-- **L7:** The exact initial prompt was not saved
-  at generation time and is not reconstructed.
-
-- **L11:** The required classmate browser test
-  has not yet been performed.
-
-- **L15:** The 400–600-word reflection must be
-  written by the author in their own words.
-
-The website is deployed over HTTPS at
-https://shadi-portfolio.wuaze.com.
-
-The launch URL, final commit, release tag and date
-are recorded in §9.1. E1, E2, D7 and L14 now pass.
-
-The student group is recorded as Individual.
-The student ID remains blank for privacy.
-
-The project used existing ChatGPT Go access, which
-does not meet the assignment's free-only tool-use
-condition. This is disclosed in AI_USAGE.md.
+The project used existing ChatGPT Go access, which does not meet the assignment's free-only tool-use condition. The current `submission.yml` honesty block records `ai_usage_disclosed: no`; verify `AI_USAGE.md` against the complete AI-use history and change that answer only if all required use is documented.
 
 ## 10. Reflection
 
 Write your reflection below this line.
 
-**Pending — this section must be written by the author in 400–600 words, in the author's own words, without the assistant.**
+In this project I built a personal site to show who I am along with my education and skills plus some projects I worked on. The point was mostly to give people a quick idea of what I study and what I have done up to now. I wrote the actual text and project descriptions myself but used AI tools for a lot of the base code and layout. I still picked what to keep and went over everything after.
+
+One thing I wanted was support for three languages because not everyone reads English the best. Switching between Kazakh Russian and English updates the page text the title and a few other settings automatically. It turns out you also have to handle aria labels and similar attributes or they stay stuck in the old language. I ran into that with the nav label and it took a while to notice.
+
+The bug showed up when Russian was selected because the navigation label stayed in English and the console just said undefined for the key. It was missing from the locale files so I added the three versions and reloaded the page. After that it worked fine. I think that part taught me to actually look at the error messages instead of guessing.
+
+I also went through app.js and pulled out the repeated translation stuff into one helper function. The file got shorter after that and the placeholders and labels were handled the same way. I checked the syntax with node and made sure the three languages still worked.
+
+Testing took some time too. I used the browser tools to check the values after switching and tried moving around with only the keyboard. The official checker showed that all 26 checks passed. I also ran the submission validator, and all 14 validation checks passed.
+
+The site sits on InfinityFree so it is only static files. That means the contact part just makes a draft message in the browser instead of actually sending anything. It keeps everything simple but there is no real backend.
+
+Looking back the main thing was that the AI parts still needed a lot of checking by hand. I had to find where the files were missing data and test the changes myself. Later I want to add real photos maybe fix the contact section and do more checks on phones. It feels like the site does what I wanted in three languages but there is always more to adjust.
