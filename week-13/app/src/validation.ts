@@ -5,7 +5,7 @@ export type ValidationResult =
   | {ok:false; reasonCode:'invalid_time'|'past_time'|'too_long'; message:string};
 
 export function parseTime(value:unknown):number|null {
-  if(typeof value!=='string'||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(value)) return null;
+  if(typeof value!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
   const [hours,minutes]=value.split(':').map(Number);
   return hours*60+minutes;
 }
@@ -22,7 +22,7 @@ export function validateRequest(start:unknown,durationMinutes:unknown,now:unknow
   if(duration>120) return {
     ok:false,
     reasonCode:'too_long',
-    message:`${duration} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the requested time into bookings of 120 minutes or less.`
+    message: duration + ' minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the requested time into bookings of 120 minutes or less.'
   };
   return {ok:true,value:{startMinutes,durationMinutes:duration,endMinutes:startMinutes+duration,nowMinutes}};
 }
