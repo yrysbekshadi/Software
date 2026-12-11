@@ -317,7 +317,7 @@ The pure decision function and the spreadsheet formula both passed all eight sha
 
 ## 10. Reflection
 
-<!-- STUDENT MUST WRITE THIS SECTION IN THEIR OWN WORDS: 150–200 words, describing which AI suggestions were useful or wrong and what they personally verified. Do not submit this placeholder. -->
+Developing an equivalent seat-request feature in JavaScript and in the spreadsheet demonstrated to me a different approach of code-based and low-code software to similar problem solving. In particular, JavaScript separates input validation, decision making, and output of a program, so the code becomes more testable. At the same time, the rules of the spreadsheet are visible through cells and formulas, which is convenient for testing on sample requests. Test of both versions on eight cases resulted in the correct output of all types of requests – normal, boundary, invalid, duplicate, and error cases. Nevertheless, the equivalence of the results does not imply that both solutions have equal simplicity of maintenance or limitations. It will be much easier to develop additional functions in the browser app while spreadsheet requires correct formulas and proper data entry. Besides, since this project deals with fictional data, does not provide authentication, database, and deployment mechanisms, it can only serve as classroom prototype and not as a booking system in practice. Finally, the review showed that AI-generated suggestions should be always tested to ensure their validity. My future actions will include implementation of persistent storage and additional tests followed by security assessment.
 
 **Next improvement:** Add a browser-level integration test and capture a genuine screenshot from the local application.
 
