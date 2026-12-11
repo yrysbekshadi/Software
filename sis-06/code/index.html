@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Seat Request Validator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="panel">
+    <p class="eyebrow">EVENT TOOL · DEMO DATA ONLY</p>
+    <h1>Seat request validator</h1>
+    <p class="intro">Check one request against an event's capacity.</p>
+    <form id="request-form">
+      <label>Request ID <input id="request-id" value="EVT-100" maxlength="20" required></label>
+      <label>Seats requested (1–4) <input id="seats" type="number" min="1" max="4" step="1" value="2" required></label>
+      <div class="split">
+        <label>Event capacity <input id="capacity" type="number" min="0" step="1" value="10" required></label>
+        <label>Already reserved <input id="reserved" type="number" min="0" step="1" value="3" required></label>
+      </div>
+      <label>Existing request IDs (comma-separated) <input id="existing-ids" value="EVT-050, EVT-075"></label>
+      <button type="submit">Check request</button>
+    </form>
+    <section id="result" class="result" aria-live="polite"></section>
+    <p class="footnote">No real event or customer data is used.</p>
+  </main>
+</body>
+</html>
