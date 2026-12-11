@@ -19,6 +19,10 @@ export function validateRequest(start:unknown,durationMinutes:unknown,now:unknow
     return {ok:false,reasonCode:'invalid_time',message:'Enter a valid start time and a whole duration that ends by 24:00.'};
   }
   if(startMinutes<=nowMinutes) return {ok:false,reasonCode:'past_time',message:'Choose a start time later than now.'};
-  if(duration>120) return {ok:false,reasonCode:'too_long',message:'A booking can last at most 120 minutes.'};
+  if(duration>120) return {
+    ok:false,
+    reasonCode:'too_long',
+    message: duration + ' minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the requested time into bookings of 120 minutes or less.'
+  };
   return {ok:true,value:{startMinutes,durationMinutes:duration,endMinutes:startMinutes+duration,nowMinutes}};
 }
