@@ -1,0 +1,14 @@
+{
+  "feature": "Event Seat Request Validator",
+  "written_before_implementation": true,
+  "cases": [
+    {"id":"T1","category":"normal","requestId":"EVT-001","seats":2,"capacity":10,"alreadyReserved":3,"existingIds":[],"expected":"ACCEPTED"},
+    {"id":"T2","category":"boundary","requestId":"EVT-002","seats":1,"capacity":1,"alreadyReserved":0,"existingIds":[],"expected":"ACCEPTED"},
+    {"id":"T3","category":"boundary","requestId":"EVT-003","seats":4,"capacity":10,"alreadyReserved":6,"existingIds":[],"expected":"ACCEPTED"},
+    {"id":"T4","category":"boundary","requestId":"EVT-004","seats":1,"capacity":10,"alreadyReserved":10,"existingIds":[],"expected":"EVENT_FULL"},
+    {"id":"T5","category":"invalid","requestId":"EVT-005","seats":2.5,"capacity":10,"alreadyReserved":0,"existingIds":[],"expected":"INVALID_SEATS"},
+    {"id":"T6","category":"invalid","requestId":"EVT-006","seats":0,"capacity":10,"alreadyReserved":0,"existingIds":[],"expected":"INVALID_SEATS"},
+    {"id":"T7","category":"repeated","requestId":"evt-007","seats":2,"capacity":10,"alreadyReserved":0,"existingIds":["EVT-007"],"expected":"DUPLICATE_REQUEST"},
+    {"id":"T8","category":"error","requestId":"EVT-008","seats":1,"capacity":null,"alreadyReserved":0,"existingIds":[],"expected":"CAPACITY_DATA_ERROR"}
+  ]
+}

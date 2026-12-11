@@ -1,0 +1,9 @@
+Request ID,Seats,Capacity,Already reserved,Existing IDs (comma-separated)
+EVT-001,2,10,3,
+EVT-002,1,1,0,
+EVT-003,4,10,6,
+EVT-004,1,10,10,
+EVT-005,2.5,10,0,
+EVT-006,0,10,0,
+evt-007,2,10,0,EVT-007
+EVT-008,1,,0,
