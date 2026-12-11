@@ -12,6 +12,7 @@ test('C3: 121 minutes is too_long and explains the limit and next step', () => {
   expect(result.message).toContain('121 minutes');
   expect(result.message).toContain('120 minutes');
   expect(result.message).toContain('Choose 120 minutes or less');
+  expect(result.message).toContain('split the requested time into bookings of 120 minutes or less');
 });
 
 test('C2: exactly 120 minutes remains available', () => {
