@@ -1,9 +1,7 @@
 diff --git a/week-13/app/src/validation.ts b/week-13/app/src/validation.ts
-index ce2ba56..7e6acc5 100644
 --- a/week-13/app/src/validation.ts
 +++ b/week-13/app/src/validation.ts
-@@ -19,6 +19,10 @@ export function validateRequest(start:unknown,durationMinutes:unknown,now:unknow
-     return {ok:false,reasonCode:'invalid_time',message:'Enter a valid start time and a whole duration that ends by 24:00.'};
+@@ -19,7 +19,11 @@ export function validateRequest(start:unknown,durationMinutes:unknown,now:unknow
    }
    if(startMinutes<=nowMinutes) return {ok:false,reasonCode:'past_time',message:'Choose a start time later than now.'};
 -  if(duration>120) return {ok:false,reasonCode:'too_long',message:'A booking can last at most 120 minutes.'};
@@ -14,12 +12,12 @@ index ce2ba56..7e6acc5 100644
 +  };
    return {ok:true,value:{startMinutes,durationMinutes:duration,endMinutes:startMinutes+duration,nowMinutes}};
  }
+
 diff --git a/week-13/app/src/week13.test.ts b/week-13/app/src/week13.test.ts
 new file mode 100644
-index 0000000..404c8ba
 --- /dev/null
 +++ b/week-13/app/src/week13.test.ts
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,31 @@
 +import { expect, test } from 'vitest';
 +import { BOOKINGS } from './booking';
 +import { checkAvailability } from './availability';
@@ -34,6 +32,7 @@ index 0000000..404c8ba
 +  expect(result.message).toContain('121 minutes');
 +  expect(result.message).toContain('120 minutes');
 +  expect(result.message).toContain('Choose 120 minutes or less');
++  expect(result.message).toContain('split the requested time into bookings of 120 minutes or less');
 +});
 +
 +test('C2: exactly 120 minutes remains available', () => {
