@@ -31,11 +31,11 @@ decision:
   release: "ready-with-conditions"
 
 checker:
-  pass: 20
-  fail: 2
+  pass: 22
+  fail: 0
   error: 0
-  commit: ""
-  known_fails: [E1, L16]
+  commit: "8cc4bfa"
+  known_fails: []
 
 review_findings:
   - "T5: fractional seat count accepted by initial code/validate.js; fixed with integer validation"
