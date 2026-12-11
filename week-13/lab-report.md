@@ -175,24 +175,31 @@ The actual before/after UI screenshots have not been saved. Add evidence/before.
 
 The description as it stands on GitHub, pasted:
 
-    ## Problem
+## Problem
 
-    Issues #22 and #23 track the unclear feedback for a request longer than 120 minutes and the missing C3 regression test. The Week 12 message only says that a booking can last at most 120 minutes. For a 121-minute request it does not name the value entered or clearly tell the user what to do next.
+Practice #13 documents the end-to-end team workflow for the Week 12 Smart Campus Room Availability Checker. The change improves the validation feedback for a 121-minute request while preserving the existing booking decision and B1/B2 data.
 
-    ## Changed files
+## Changed files
 
-    - week-13/app/src/validation.ts: the too_long message now includes the entered duration, the 120-minute limit and an actionable next step. The reason code remains too_long.
-    - week-13/app/src/week13.test.ts: adds a C3 regression test and checks that C2 stays available and B1/B2 remain unchanged.
+- week-13/README.md: assignment handout and workflow instructions.
+- week-13/lab-report.md: recorded setup, issues #22/#23, C1–C7 checks, reviews, AI review findings, bounded agent task and NO MERGE decision.
+- week-13/AI_USAGE.md: Level D AI disclosure.
+- week-13/submission.yml: machine-readable submission declaration; student ID and checker run fields still need the student's local completion.
+- week-13/evidence/fix.diff: focused application diff for review.
+- week-13/tests/: supplied checker and submission validator.
 
-    No booking rule or booking data was changed.
+## Test evidence
 
-    ## Test evidence
+- Baseline npm test: 21 passed, 5 failed (26 total).
+- Feature npm test: 24 passed, 5 failed (29 total); the 3 new Week 13 tests pass.
+- The same five E1–E5 explanation-test failures and the same three missing-export TypeScript diagnostics reproduce on baseline and feature.
+- C1–C7 focused cases: 7/7 PASS before and 7/7 PASS after; B1/B2 unchanged.
+- Perizat approved feature PR #24 after both review comments were answered.
+- The official checker and validator still need a final local run.
 
-    The local Vitest run on the feature branch reports 24/29 passing, with five E1–E5 explanation tests failing because availabilityReason is not exported from booking.ts. The same five failures are reproduced on the baseline (21/26). The new Week 13 tests pass 3/3; booking.test.ts passes 12/12. npm run build reports the pre-existing missing exports availabilityReason, canBook and AvailabilityReason, also reproduced on baseline. C1–C7 case checks are 7/7 before and after.
+## Risks
 
-    ## Risks
-
-    The diff is limited to the feedback string and its regression tests. The five existing explanation-test failures and the build errors block the required full-suite gate. Keep this PR open; do not merge until the required test/build state is resolved or the instructor confirms how to treat the baseline defects.
+Feature PR #24 intentionally remains open with NO MERGE because Gate 3 is not satisfied by the full test/build results. Screenshots for the issues, before/after UI and PR conversation still need to be captured.
 
 ---
 
@@ -268,9 +275,21 @@ The answer, as produced in this ChatGPT review:
 
 What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
 
-    Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+```text
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+```
 
-The answer was a proposed specification only. No background agent was run and no background-agent branch was created.
+The answer was a proposed specification only: create an isolated branch from week-13, inspect the existing validator and availability modules, and add or verify the C3 regression test using fictional Room A-101 data. Run the local tests and build, return the branch, diff, complete logs and PR description, and stop if the test suite exposes unrelated baseline failures. Human reviewers inspect and approve; the agent never deploys or merges. No background agent was run and no background-agent branch was created.
+
+```text
+Allowed source inspection: week-13/app/src/validation.ts, availability.ts and booking.ts.
+Allowed edit: week-13/app/src/week13.test.ts only.
+Commands: npm test, npx vitest run, npm run build and git diff --check.
+Runtime: 10 minutes. Sandbox: temporary clone and isolated feature branch with fictional data only.
+Forbidden: secrets, credentials, personal data, production access, destructive commands, dependency upgrades, deployment and direct merges or pushes to main/week-13.
+Must return: branch, diff, test/build output, changed files and reviewable PR description.
+Approver: yrysbekshadi and a classmate. Rollback: discard isolated branch or revert the agent commit; never merge after a failed gate.
+```
 
 ### 9.2 My background-agent task
 
@@ -307,11 +326,14 @@ The answer was a proposed specification only. No background agent was run and no
 
 git log --oneline --graph -n 12 on week-13, after the decision:
 
-    * 825ca2b docs(week-13): add lab worksheet and validators
-    * 0cfc06b docs(week-13): record the focused fix diff
-    * e765456 chore(week-13): bring forward Week 12 app baseline
-    * 23d8110 Merge pull request #7 from yrysbekshadi/week-02
-    * 864a536 Delete week-02 directory
+```text
+* 7cf36eb docs(week-13): record review, test results and no-merge gate
+* 825ca2b docs(week-13): add lab worksheet and validators
+* 0cfc06b docs(week-13): record the focused fix diff
+* e765456 chore(week-13): bring forward Week 12 app baseline
+* 23d8110 Merge pull request #7 from yrysbekshadi/week-02
+* 864a536 Delete week-02 directory
+```
 
 ### 9.4 The evidence trace
 
