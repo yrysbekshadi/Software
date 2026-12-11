@@ -1,0 +1,52 @@
+# week-13/submission.yml — facts only; finish checker fields after the final local run.
+
+schema: 1
+week: "13"
+
+student:
+  name: "Shadi Yrysbek"
+  student_id:
+  github: "yrysbekshadi"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6"
+
+project:
+  starting_point: "week-12"
+  baseline_commit: "e765456"
+  language: "ts"
+
+workflow:
+  issues: [22, 23]
+  pull_request: 24
+  reviewer: "perizatzhengiskyzy"
+  reviewed_pr: "https://github.com/perizatzhengiskyzy/se-practice/pull/21"
+  decision: "no-merge"
+
+counts:
+  cases_pass: 7
+  findings: 4
+  findings_confirmed: 4
+
+checker:
+  # Run cd week-13; python tests/check_workflow.py; then copy the real counts and commit.
+  pass:
+  fail:
+  error:
+  commit:
+  known_fails: [E1, E2, E3, L2, L13]
+
+review_findings:
+  - "C3: the new regression test checks the entered duration, limit and both next-step instructions."
+  - "Issue #22: the feedback text changed without changing the too_long reason code or booking decisions."
+  - "Gate 3: the five explain.test.ts failures also reproduce on baseline, so the feature PR must not merge yet."
+  - "Perizat's review comment: the test was strengthened to protect the split-booking instruction."
+
+honesty:
+  not_self_approved: "yes"
+  reviewer_never_pushed: "yes"
+  booking_decisions_unchanged: "yes"
+  merged_only_through_gate: "yes"
+  outputs_unedited: "no"
+  ai_usage_disclosed: "yes"
