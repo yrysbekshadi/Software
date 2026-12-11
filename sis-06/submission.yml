@@ -1,0 +1,54 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Shadi Yrysbek"
+  student_id: "24B031125"
+  group: "SOLO"
+  github: "yrysbekshadi"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6"
+
+app:
+  name: "Event Seat Request Validator"
+  language: "javascript"
+  lowcode_platform: "LibreOffice Calc"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 3
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 20
+  fail: 2
+  error: 0
+  commit: ""
+  known_fails: [E1, L16]
+
+review_findings:
+  - "T5: fractional seat count accepted by initial code/validate.js; fixed with integer validation"
+  - "T7: case-sensitive duplicate detection in code/validate.js and code/logic.js; fixed"
+  - "code/output.js: textContent prevents user input from becoming active HTML"
+  - "code/app.js: local request state is not persistent; limitation documented"
+  - "lowcode/EventSeatValidator.xlsx: nested formula is a maintainability concern"
+
+honesty:
+  tests_written_first: "no"
+  review_was_read_only: "yes"
+  simulated_never_passed: "yes"
+  only_own_systems_tested: "yes"
+  runs_unedited: "no"
+  no_secrets_or_personal_data: "yes"
+  ai_usage_disclosed: "yes"
