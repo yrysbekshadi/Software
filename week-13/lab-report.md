@@ -327,6 +327,7 @@ Approver: yrysbekshadi and a classmate. Rollback: discard isolated branch or rev
 git log --oneline --graph -n 12 on week-13, after the decision:
 
 ```text
+* 7804a9d docs(week-13): complete fenced evidence and commit trace
 * 7cf36eb docs(week-13): record review, test results and no-merge gate
 * 825ca2b docs(week-13): add lab worksheet and validators
 * 0cfc06b docs(week-13): record the focused fix diff
