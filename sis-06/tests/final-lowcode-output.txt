@@ -1,0 +1,11 @@
+LibreOffice Calc recalculated cached outcomes (Requests!F2:F9):
+T1: ACCEPTED
+T2: ACCEPTED
+T3: ACCEPTED
+T4: EVENT_FULL
+T5: INVALID_SEATS
+T6: INVALID_SEATS
+T7: DUPLICATE_REQUEST
+T8: CAPACITY_DATA_ERROR
+
+Summary: 8/8 expected outcomes matched.

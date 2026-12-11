@@ -1,0 +1,15 @@
+Initial JavaScript draft, before the fixes:
+
+node --test
+
+# tests 8
+# pass 6
+# fail 2
+
+T5 failed: expected INVALID_SEATS, actual ACCEPTED (fractional value 2.5).
+T7 failed: expected DUPLICATE_REQUEST, actual ACCEPTED (evt-007 vs EVT-007).
+
+After the fixes, the final JavaScript run reported 8 tests, 8 pass, 0 fail.
+The Calc workbook was recalculated by LibreOffice; Requests!F2:F9 returned:
+ACCEPTED, ACCEPTED, ACCEPTED, EVENT_FULL, INVALID_SEATS, INVALID_SEATS,
+DUPLICATE_REQUEST, CAPACITY_DATA_ERROR.

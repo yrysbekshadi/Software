@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: T1 normal request is accepted
+ok 1 - T1 normal request is accepted
+  ---
+  duration_ms: 2.298807
+  type: 'test'
+  ...
+# Subtest: T2 lower seat boundary (1) is accepted
+ok 2 - T2 lower seat boundary (1) is accepted
+  ---
+  duration_ms: 0.263236
+  type: 'test'
+  ...
+# Subtest: T3 upper seat boundary (4) is accepted when exactly available
+ok 3 - T3 upper seat boundary (4) is accepted when exactly available
+  ---
+  duration_ms: 0.162425
+  type: 'test'
+  ...
+# Subtest: T4 request beyond remaining capacity is rejected
+ok 4 - T4 request beyond remaining capacity is rejected
+  ---
+  duration_ms: 0.165639
+  type: 'test'
+  ...
+# Subtest: T5 fractional seats are rejected
+ok 5 - T5 fractional seats are rejected
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: T6 zero seats are rejected
+ok 6 - T6 zero seats are rejected
+  ---
+  duration_ms: 0.153491
+  type: 'test'
+  ...
+# Subtest: T7 duplicate ID is rejected without regard to letter case
+ok 7 - T7 duplicate ID is rejected without regard to letter case
+  ---
+  duration_ms: 0.238058
+  type: 'test'
+  ...
+# Subtest: T8 missing capacity produces a controlled failure
+ok 8 - T8 missing capacity produces a controlled failure
+  ---
+  duration_ms: 0.153831
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.525347
