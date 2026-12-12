@@ -1,0 +1,32 @@
+classDiagram
+    class PortfolioPage {
+      +string currentLocale
+      +string currentSection
+      +renderLocale(locale)
+      +updateMetadata(locale)
+      +preserveCurrentSection()
+    }
+    class LocaleDictionary {
+      +object kk
+      +object ru
+      +object en
+      +get(locale, key)
+    }
+    class NavigationController {
+      +openMenu()
+      +closeMenu()
+      +navigateTo(section)
+    }
+    class BriefBuilder {
+      +validateBrief()
+      +buildLocalDraft()
+      +copyDraft()
+    }
+    class PreferenceStore {
+      +readLocale()
+      +saveLocale(locale)
+    }
+    PortfolioPage --> LocaleDictionary : reads strings
+    PortfolioPage --> NavigationController : controls navigation
+    PortfolioPage --> PreferenceStore : remembers locale
+    PortfolioPage --> BriefBuilder : offers local draft tool

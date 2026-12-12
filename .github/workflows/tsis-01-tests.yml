@@ -1,0 +1,20 @@
+name: TSIS 01 portfolio checks
+on:
+  push:
+    branches: [tsis-01]
+  pull_request:
+    branches: [main]
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check JavaScript syntax
+        run: |
+          node --check tsis-01/site/js/app.js
+          node --check tsis-01/site/js/locales.js
+      - name: Run portfolio acceptance tests
+        run: python -m unittest discover -s tsis-01/tests -p "test_site.py" -v

@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as Portfolio Page
+    participant Locale as Locale Dictionary
+    participant Store as Local Storage
+    Visitor->>Page: Open portfolio
+    Page->>Store: Read saved language (safe try/catch)
+    Store-->>Page: Saved locale or default kk
+    Page->>Locale: Load strings for selected locale
+    Locale-->>Page: Navigation, content, metadata
+    Page-->>Visitor: Render page in selected language
+    Visitor->>Page: Select another language
+    Page->>Locale: Apply selected locale
+    Page->>Store: Save preference (best effort)
+    Page-->>Visitor: Update text and keep current section/hash

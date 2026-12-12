@@ -1,0 +1,53 @@
+# Facts only. Do not put passwords, tokens or test credentials here.
+schema: 1
+assignment: "tsis-01"
+
+student:
+  name: "Shadi Yrysbek"
+  student_id: 24B031125
+  group: "Individual"
+  github: yrysbekshadi
+
+assistant:
+  tool: ChatGPT
+  model: GPT-6
+
+site:
+  url: "https://shadi-portfolio.wuaze.com"
+  final_commit: "d151a2a046a99eb1e90cb161afef1eb903c0c655"
+  release_tag: "tsis-01-v1.0.1"
+  launch_date: "2026-12-07"
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 10
+  nonfunctional_requirements: 7
+  user_stories: 7
+  acceptance_criteria: 7
+  tests: 19
+  tests_passed: 18
+  exchanges: 6
+
+checker:
+  pass: 26
+  fail: 0
+  error: 0
+  commit: "c0d0040"
+  known_fails: []
+
+review_findings:
+  - "NFR-03 / site/styles.css: accepted visible :focus-visible outline for keyboard navigation; present in commit 13f8dba8."
+  - "NFR-03 / site/index.html, site/js/app.js, site/js/locales.js: accepted localized accessible name for the language selector; implemented in commit 13f8dba8."
+  - "NFR-05 / site/index.html: accepted referrerpolicy=no-referrer on external links; implemented in commit 13f8dba8."
+  - "FR-08 / contact helper: corrected a server-backed form suggestion to a local-only message draft to avoid collecting visitor text."
+  - "NFR-04 / analytics: rejected visitor analytics because no requirement needs tracking and it adds avoidable data collection."
+
+honesty:
+  free_plans_only: no
+  content_truthful: no
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: no
+  ai_usage_disclosed: no
